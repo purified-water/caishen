@@ -13,6 +13,7 @@ import type {
   AccountBreakdowns,
   BudgetVsActualRow,
   Kpis,
+  PaidForSummary,
   PieDatum,
 } from "./Dashboard.types";
 
@@ -25,6 +26,7 @@ export function useDashboardViewModel() {
   const { data: categories } = useCategories();
   const [selectedMonthId, setSelectedMonthId] = useState<string | null>(null);
   const [showAllCategories, setShowAllCategories] = useState(false);
+  const [showPaidForSummary, setShowPaidForSummary] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
 
   const refresh = async () => {
@@ -72,6 +74,47 @@ export function useDashboardViewModel() {
   );
   const isPassThrough = (t: { category_id: string | null; expect_repayment: boolean }) =>
     !!t.category_id && debtCategoryIds.has(t.category_id) && t.expect_repayment;
+
+  const paidForSummary: PaidForSummary = useMemo(() => {
+    const ordinaryExpenseByAccount = new Map(
+      (accountBalances ?? []).map((balance) => [balance.account.id, 0]),
+    );
+    let repaid = 0;
+    let pending = 0;
+    let ordinaryExpense = 0;
+
+    for (const transaction of transactions ?? []) {
+      if (transaction.type !== "expense") continue;
+
+      if (isPassThrough(transaction)) {
+        if (transaction.is_settled) {
+          repaid += Number(transaction.amount);
+        } else {
+          pending += Number(transaction.amount);
+        }
+      } else {
+        const amount = Number(transaction.amount);
+        ordinaryExpense += amount;
+        if (transaction.from_account_id) {
+          ordinaryExpenseByAccount.set(
+            transaction.from_account_id,
+            (ordinaryExpenseByAccount.get(transaction.from_account_id) ?? 0) +
+              amount,
+          );
+        }
+      }
+    }
+
+    return {
+      repaid,
+      pending,
+      ordinaryExpense,
+      ordinaryExpenseByAccount: (accountBalances ?? []).map((balance) => ({
+        name: balance.account.name,
+        value: ordinaryExpenseByAccount.get(balance.account.id) ?? 0,
+      })),
+    };
+  }, [accountBalances, transactions, debtCategoryIds]);
 
   const kpis: Kpis = useMemo(() => {
     const txns = transactions ?? [];
@@ -233,6 +276,9 @@ export function useDashboardViewModel() {
     hiddenCategoryCount,
     showAllCategories,
     setShowAllCategories,
+    showPaidForSummary,
+    setShowPaidForSummary,
+    paidForSummary,
     incomeBreakdown,
     expenseBreakdown,
     topCategoriesCount: TOP_CATEGORIES_COUNT,

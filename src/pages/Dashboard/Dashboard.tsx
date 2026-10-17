@@ -74,6 +74,9 @@ export function Dashboard() {
     hiddenCategoryCount,
     showAllCategories,
     setShowAllCategories,
+    showPaidForSummary,
+    setShowPaidForSummary,
+    paidForSummary,
     incomeBreakdown,
     expenseBreakdown,
     topCategoriesCount,
@@ -91,6 +94,13 @@ export function Dashboard() {
             className="flex items-center gap-1.5 rounded border border-slate-300 px-2.5 py-1.5 text-sm font-medium text-slate-600 hover:bg-slate-100 disabled:opacity-50"
           >
             <RefreshCw size={14} className={refreshing ? "animate-spin" : ""} />
+          </button>
+          <button
+            onClick={() => setShowPaidForSummary((value) => !value)}
+            aria-pressed={showPaidForSummary}
+            className="rounded border border-slate-300 px-2.5 py-1.5 text-sm font-medium text-slate-600 hover:bg-slate-100"
+          >
+            Paid For
           </button>
         </div>
         {budgets.length > 0 && (
@@ -117,6 +127,35 @@ export function Dashboard() {
         </p>
       ) : (
         <>
+          {showPaidForSummary && (
+            <div className="rounded border border-slate-200 bg-slate-50 p-4">
+              <div className="mb-3 flex items-center justify-between gap-3">
+                <div>
+                  <h2 className="text-sm font-semibold text-slate-900">
+                    Paid For summary
+                  </h2>
+                  <p className="text-xs text-slate-500">
+                    Actual expenses exclude Paid For items; repayments are not
+                    counted twice. This shows the true expeses for the month
+                  </p>
+                </div>
+                <span className="text-xs text-slate-500">Selected month</span>
+              </div>
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                <StatCard label="Repaid" value={paidForSummary.repaid} />
+                <StatCard
+                  label="Awaiting repayment"
+                  value={paidForSummary.pending}
+                />
+                <StatCard
+                  label="Actual expenses"
+                  value={paidForSummary.ordinaryExpense}
+                  breakdown={paidForSummary.ordinaryExpenseByAccount}
+                />
+              </div>
+            </div>
+          )}
+
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
             <StatCard
               label="Start balance"

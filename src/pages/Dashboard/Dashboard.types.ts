@@ -7,6 +7,13 @@ export type Kpis = {
   leftToBudget: number;
 };
 
+export type PaidForSummary = {
+  repaid: number;
+  pending: number;
+  ordinaryExpense: number;
+  ordinaryExpenseByAccount: BreakdownItem[];
+};
+
 export type BreakdownItem = { name: string; value: number };
 
 export type AccountBreakdowns = {
