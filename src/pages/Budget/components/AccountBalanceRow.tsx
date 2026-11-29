@@ -18,8 +18,10 @@ export function AccountBalanceRow({ balance, monthlyBudgetId }: AccountBalanceRo
   }
 
   return (
-    <div className="flex items-center justify-between gap-3">
-      <span className="min-w-0 truncate text-sm text-slate-700">{balance.account.name}</span>
+    <div className="flex items-center justify-between gap-3 mb-2">
+      <span className="min-w-0 truncate text-sm text-slate-700">
+        {balance.account.name}
+      </span>
       <MoneyInput
         value={value}
         onChange={setValue}
@@ -27,5 +29,5 @@ export function AccountBalanceRow({ balance, monthlyBudgetId }: AccountBalanceRo
         className="w-36 shrink-0 rounded-lg border border-slate-300 px-3 py-2 text-right text-sm"
       />
     </div>
-  )
+  );
 }

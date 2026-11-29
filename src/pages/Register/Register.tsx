@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { AuthLayout } from '../../components/AuthLayout'
 import { useRegisterViewModel } from './Register.viewModel'
 
 export function Register() {
@@ -6,37 +7,46 @@ export function Register() {
     useRegisterViewModel()
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-slate-50 px-4">
+    <AuthLayout>
       <form
         onSubmit={handleSubmit}
-        className="app-surface w-full max-w-sm space-y-5 p-7 sm:p-8"
+        className="space-y-6"
       >
-        <div className="flex flex-col items-center gap-2">
-          <img src="/ic-app-icon.png" alt="Caishen" className="h-16 w-16" />
-          <h1 className="auth-title text-center">
-            Create your Caishen account
-          </h1>
+        <div>
+          <p className="mb-2 text-xs font-semibold uppercase tracking-[0.16em] text-red-700">
+            Get started
+          </p>
+          <h1 className="auth-title">Create your Caishen account</h1>
+          <p className="mt-2 text-sm text-slate-500">
+            Set up your account to start organizing your finances.
+          </p>
         </div>
 
         <div className="space-y-1">
-          <label className="text-sm font-medium text-slate-700">Username</label>
+          <label htmlFor="register-username" className="text-sm font-medium text-slate-700">
+            Username
+          </label>
           <input
+            id="register-username"
             type="text"
             required
             value={username}
             onChange={(e) => setUsername(e.target.value)}
-            className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
+            className="w-full rounded-xl border border-slate-300 px-4 py-3 text-base"
           />
         </div>
 
         <div className="space-y-1">
-          <label className="text-sm font-medium text-slate-700">Password</label>
+          <label htmlFor="register-password" className="text-sm font-medium text-slate-700">
+            Password
+          </label>
           <input
+            id="register-password"
             type="password"
             required
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
+            className="w-full rounded-xl border border-slate-300 px-4 py-3 text-base"
           />
         </div>
 
@@ -45,12 +55,12 @@ export function Register() {
         <button
           type="submit"
           disabled={submitting}
-          className="w-full rounded-full bg-red-600 px-3 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-red-700 disabled:opacity-50"
+          className="w-full rounded-xl bg-red-600 px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-red-700 disabled:opacity-50"
         >
           {submitting ? "Creating account..." : "Sign up"}
         </button>
 
-        <p className="text-center text-sm text-slate-600">
+        <p className="border-t border-slate-200 pt-5 text-sm text-slate-600">
           Already have an account?{" "}
           <Link
             to="/login"
@@ -60,6 +70,6 @@ export function Register() {
           </Link>
         </p>
       </form>
-    </div>
+    </AuthLayout>
   );
 }

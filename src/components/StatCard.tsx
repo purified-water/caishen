@@ -1,30 +1,44 @@
 import { formatCurrency } from '../lib/chartFormat'
 
+type StatCardVariant = 'balance' | 'income' | 'budget' | 'expense' | 'leftover' | 'focus'
+
 export function StatCard({
   label,
   value,
   tone,
   breakdown,
   subStat,
+  variant = 'balance',
+  className = '',
 }: {
   label: string;
   value: number;
   tone?: "negative";
   breakdown?: { name: string; value: number }[];
   subStat?: { label: string; value: number };
+  variant?: StatCardVariant;
+  className?: string;
 }) {
   return (
-    <div className="min-w-0 border-b border-slate-200 px-1 py-3 sm:border-b-0 sm:py-2">
-      <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-500">{label}</p>
+    <article className={`metric-card metric-card--${variant} ${className}`}>
+      <p className={`metric-label text-[11px] font-semibold uppercase tracking-[0.12em] ${variant === 'focus' ? 'text-amber-100' : 'text-slate-500'}`}>
+        {label}
+      </p>
       <p
-        className={`mt-1 text-xl font-semibold tracking-tight sm:text-2xl ${tone === "negative" && value < 0 ? "text-red-600" : "text-slate-900"}`}
+        className={`metric-value mt-2 text-2xl font-semibold tracking-tight sm:text-3xl ${
+          variant === 'focus'
+            ? 'text-white'
+            : tone === "negative" && value < 0
+              ? "text-red-600"
+              : "text-slate-900"
+        }`}
       >
         {formatCurrency(value)}
       </p>
       {breakdown && breakdown.length > 0 && (
-        <div className="mt-1.5 space-y-0.5 border-t border-slate-100 pt-1.5">
+        <div className={`metric-divider mt-4 space-y-1 border-t pt-3 ${variant === 'focus' ? 'border-white/25' : 'border-slate-200'}`}>
           {breakdown.map((b) => (
-            <p key={b.name} className="flex justify-between text-xs text-slate-500">
+            <p key={b.name} className={`metric-detail flex justify-between gap-2 text-xs ${variant === 'focus' ? 'text-white' : 'text-slate-600'}`}>
               <span className="truncate">{b.name}</span>
               <span className="ml-2 shrink-0">{formatCurrency(b.value)}</span>
             </p>
@@ -32,15 +46,15 @@ export function StatCard({
         </div>
       )}
       {subStat && (
-        <div className="mt-1.5 border-t border-slate-100 pt-1.5">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-slate-500">
+        <div className={`metric-divider mt-4 border-t pt-3 ${variant === 'focus' ? 'border-white/25' : 'border-slate-200'}`}>
+          <p className={`metric-label text-[11px] font-semibold uppercase tracking-[0.1em] ${variant === 'focus' ? 'text-amber-100' : 'text-slate-500'}`}>
             {subStat.label}
           </p>
-          <p className="mt-1 text-lg font-semibold tracking-tight text-slate-900">
+          <p className={`metric-detail mt-1 text-xl font-semibold tracking-tight ${variant === 'focus' ? 'text-white' : 'text-slate-900'}`}>
             {formatCurrency(subStat.value)}
           </p>
         </div>
       )}
-    </div>
+    </article>
   );
 }

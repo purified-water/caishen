@@ -1,5 +1,6 @@
 import { X } from 'lucide-react'
 import { MoneyInput } from '../../components/MoneyInput'
+import { SelectField } from '../../components/SelectField'
 import type { TransactionType } from '../../types/database'
 import type { QuickLogSheetProps } from './QuickLogSheet.types'
 import { useQuickLogSheetViewModel } from './QuickLogSheet.viewModel'
@@ -43,207 +44,229 @@ export function QuickLogSheet({ onClose }: QuickLogSheetProps) {
   } = useQuickLogSheetViewModel(onClose)
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/40 md:items-center md:p-4">
-      <div className="app-surface max-h-[90vh] w-full max-w-md overflow-y-auto rounded-t-2xl p-5 shadow-xl md:rounded-2xl">
-        <div className="mb-4 flex items-center justify-between">
-          <h2 className="font-display text-2xl font-medium text-slate-900">
-            Add transaction
-          </h2>
-          <button
-            onClick={onClose}
-            aria-label="Close add transaction"
-            className="rounded-full p-2 text-slate-500 hover:bg-slate-100"
-          >
-            <X size={18} />
-          </button>
-        </div>
-
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <div className="flex gap-2">
-            {(["expense", "income", "transfer"] as TransactionType[]).map(
-              (t) => (
-                <button
-                  key={t}
-                  type="button"
-                  onClick={() => setType(t)}
-                  className={`flex-1 rounded-full px-3 py-2.5 text-sm font-semibold transition-colors ${
-                    type === t
-                      ? "bg-red-600 text-white"
-                      : "bg-slate-100 text-slate-600"
-                  }`}
-                >
-                  {typeLabel[t]}
-                </button>
-              ),
-            )}
+    <div className="fixed inset-0 z-50 flex items-end justify-center bg-slate-900/45 backdrop-blur-[2px] md:items-center md:p-4">
+      <section
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="quick-log-title"
+        className="w-full max-w-lg overflow-hidden rounded-t-[1.75rem] bg-white shadow-2xl md:rounded-[1.75rem]"
+      >
+        <div className="max-h-[92dvh] overflow-y-auto overscroll-contain px-5 pt-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] sm:px-7">
+          <div className="mb-5 flex items-start justify-between">
+            <div>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-red-700">
+                New entry
+              </p>
+              <h2
+                id="quick-log-title"
+                className="mt-1 font-display text-2xl font-medium text-slate-900"
+              >
+                Add transaction
+              </h2>
+            </div>
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Close add transaction"
+              className="rounded-full p-2 text-slate-500 transition-colors hover:bg-slate-100"
+            >
+              <X size={19} />
+            </button>
           </div>
 
-          {type === "transfer" ? (
-            <div className="grid grid-cols-2 gap-3">
-              <div className="min-w-0 space-y-1">
-                <label className="text-sm font-medium text-slate-700">
-                  From account
-                </label>
-                <select
-                  value={fromAccountId}
-                  onChange={(e) => setFromAccountId(e.target.value)}
-                  className="w-full rounded-xl border border-slate-300 px-3 py-2 text-base md:text-sm"
+          <form onSubmit={handleSubmit} className="space-y-5">
+            <div className="grid grid-cols-3 gap-1 rounded-2xl bg-slate-100 p-1">
+              {(['expense', 'income', 'transfer'] as TransactionType[]).map((transactionType) => (
+                <button
+                  key={transactionType}
+                  type="button"
+                  onClick={() => setType(transactionType)}
+                  aria-pressed={type === transactionType}
+                  className={`rounded-xl px-2 py-2.5 text-sm font-semibold transition-colors ${
+                    type === transactionType
+                      ? 'bg-white text-red-700 shadow-sm'
+                      : 'text-slate-600 hover:text-slate-900'
+                  }`}
                 >
-                  <option value="">Select account</option>
-                  {activeAccounts.map((a) => (
-                    <option key={a.id} value={a.id}>
-                      {a.name}
-                    </option>
-                  ))}
-                </select>
-              </div>
-              <div className="min-w-0 space-y-1">
-                <label className="text-sm font-medium text-slate-700">
-                  To account
-                </label>
-                <select
-                  value={toAccountId}
-                  onChange={(e) => setToAccountId(e.target.value)}
-                  className="w-full rounded-xl border border-slate-300 px-3 py-2 text-base md:text-sm"
-                >
-                  <option value="">Select account</option>
-                  {activeAccounts.map((a) => (
-                    <option key={a.id} value={a.id}>
-                      {a.name}
-                    </option>
-                  ))}
-                </select>
-              </div>
+                  {typeLabel[transactionType]}
+                </button>
+              ))}
             </div>
-          ) : (
-            <div className="grid grid-cols-2 gap-3">
-              <div className="min-w-0 space-y-1">
-                <label className="text-sm font-medium text-slate-700">
-                  Account
-                </label>
-                <select
-                  value={type === "expense" ? fromAccountId : toAccountId}
-                  onChange={(e) =>
-                    type === "expense"
-                      ? setFromAccountId(e.target.value)
-                      : setToAccountId(e.target.value)
-                  }
-                  className="w-full rounded-xl border border-slate-300 px-3 py-2 text-base md:text-sm"
-                >
-                  <option value="">Select account</option>
-                  {activeAccounts.map((a) => (
-                    <option key={a.id} value={a.id}>
-                      {a.name}
-                    </option>
-                  ))}
-                </select>
-              </div>
-              <div className="relative min-w-0 space-y-1">
-                <label className="text-sm font-medium text-slate-700">
-                  Category
-                </label>
-                <input
-                  type="text"
-                  value={categoryInput}
-                  onChange={(e) => handleCategoryInputChange(e.target.value)}
-                  onFocus={() => setShowCategorySuggestions(true)}
-                  onBlur={() =>
-                    setTimeout(() => setShowCategorySuggestions(false), 100)
-                  }
-                  placeholder="Type to search..."
-                  className="w-full rounded-xl border border-slate-300 px-3 py-2 text-base md:text-sm"
-                />
-                {showCategorySuggestions && categorySuggestions.length > 0 && (
-                  <ul className="absolute z-10 mt-1 max-h-40 w-full overflow-y-auto rounded border border-slate-200 bg-white shadow-lg">
-                    {categorySuggestions.map((c) => (
-                      <li key={c.id}>
-                        <button
-                          type="button"
-                          onMouseDown={(e) => e.preventDefault()}
-                          onClick={() => selectCategory(c)}
-                          className="block w-full px-3 py-2 text-left text-sm hover:bg-slate-100"
-                        >
-                          {c.name}
-                        </button>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-                {categoryError && (
-                  <p className="text-xs text-red-600">{categoryError}</p>
-                )}
-              </div>
-            </div>
-          )}
 
-          <div className="grid grid-cols-2 gap-3">
-            <div className="min-w-0 space-y-1">
-              <label className="text-sm font-medium text-slate-700">
+            <label className="block rounded-2xl bg-[#fbefed] p-4">
+              <span className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-600">
                 Amount
-              </label>
+              </span>
               <MoneyInput
                 value={amount}
                 onChange={setAmount}
-                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-base md:text-sm"
+                placeholder="0"
+                className="prominent-amount mt-1 w-full border-0 bg-transparent px-0 py-2 text-3xl font-semibold tracking-tight text-slate-900 outline-none placeholder:text-slate-400 focus:border-0 focus:ring-0"
               />
-            </div>
-            <div className="min-w-0 space-y-1">
-              <label className="text-sm font-medium text-slate-700">Date</label>
-              <input
-                type="date"
-                value={date}
-                onChange={(e) => setDate(e.target.value)}
-                className="w-full rounded border border-slate-300 px-3 py-2 text-base md:text-sm"
-              />
-            </div>
-          </div>
+            </label>
 
-          <div className="min-w-0 space-y-1">
-            <label className="text-sm font-medium text-slate-700">Note</label>
-            <input
-              type="text"
-              value={description}
-              onChange={(e) => setDescription(e.target.value)}
-              className="w-full rounded border border-slate-300 px-3 py-2 text-base md:text-sm"
-            />
-          </div>
-
-          {isDebtRelated && (
-            <div className="space-y-2 rounded-2xl bg-slate-100 p-4">
-              <div className="min-w-0 space-y-1">
-                <label className="text-sm font-medium text-slate-700">
-                  Owed by
+            {type === 'transfer' ? (
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <label className="space-y-1.5 text-xs font-semibold text-slate-600">
+                  From account
+                  <SelectField
+                    value={fromAccountId}
+                    onChange={(event) => setFromAccountId(event.target.value)}
+                  >
+                    <option value="">Select account</option>
+                    {activeAccounts.map((account) => (
+                      <option key={account.id} value={account.id}>
+                        {account.name}
+                      </option>
+                    ))}
+                  </SelectField>
                 </label>
+                <label className="space-y-1.5 text-xs font-semibold text-slate-600">
+                  To account
+                  <SelectField
+                    value={toAccountId}
+                    onChange={(event) => setToAccountId(event.target.value)}
+                  >
+                    <option value="">Select account</option>
+                    {activeAccounts.map((account) => (
+                      <option key={account.id} value={account.id}>
+                        {account.name}
+                      </option>
+                    ))}
+                  </SelectField>
+                </label>
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <label className="space-y-1.5 text-xs font-semibold text-slate-600">
+                  Account
+                  <SelectField
+                    value={type === 'expense' ? fromAccountId : toAccountId}
+                    onChange={(event) =>
+                      type === 'expense'
+                        ? setFromAccountId(event.target.value)
+                        : setToAccountId(event.target.value)
+                    }
+                  >
+                    <option value="">Select account</option>
+                    {activeAccounts.map((account) => (
+                      <option key={account.id} value={account.id}>
+                        {account.name}
+                      </option>
+                    ))}
+                  </SelectField>
+                </label>
+                <div className="relative min-w-0 space-y-1.5">
+                  <label
+                    htmlFor="quick-log-category"
+                    className="block text-xs font-semibold text-slate-600"
+                  >
+                    Category
+                  </label>
+                  <input
+                    id="quick-log-category"
+                    type="text"
+                    value={categoryInput}
+                    onChange={(event) =>
+                      handleCategoryInputChange(event.target.value)
+                    }
+                    onFocus={() => setShowCategorySuggestions(true)}
+                    onBlur={() =>
+                      setTimeout(() => setShowCategorySuggestions(false), 100)
+                    }
+                    placeholder="Type to search..."
+                    className="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-base"
+                  />
+                  {showCategorySuggestions &&
+                    categorySuggestions.length > 0 && (
+                      <ul className="absolute z-10 mt-1 max-h-48 w-full overflow-y-auto rounded-xl border border-slate-200 bg-white p-1 shadow-xl">
+                        {categorySuggestions.map((category) => (
+                          <li key={category.id}>
+                            <button
+                              type="button"
+                              onMouseDown={(event) => event.preventDefault()}
+                              onClick={() => selectCategory(category)}
+                              className="block w-full rounded-lg px-3 py-2.5 text-left text-sm hover:bg-slate-100"
+                            >
+                              {category.name}
+                            </button>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  {categoryError && (
+                    <p className="text-xs text-red-700">{categoryError}</p>
+                  )}
+                </div>
+              </div>
+            )}
+
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <label className="space-y-1.5 text-xs font-semibold text-slate-600">
+                Date
+                <input
+                  type="date"
+                  value={date}
+                  onChange={(event) => setDate(event.target.value)}
+                  className="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-base"
+                />
+              </label>
+              <label className="space-y-1.5 text-xs font-semibold text-slate-600">
+                Note
                 <input
                   type="text"
-                  value={counterpartyName}
-                  onChange={(e) => setCounterpartyName(e.target.value)}
-                  placeholder="Who owes you this?"
-                  className="w-full rounded-xl border border-slate-300 px-3 py-2 text-base md:text-sm"
+                  value={description}
+                  onChange={(event) => setDescription(event.target.value)}
+                  className="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-base"
                 />
-              </div>
-              <label className="flex items-center gap-2 text-sm text-slate-700">
-                <input
-                  type="checkbox"
-                  checked={expectRepayment}
-                  onChange={(e) => setExpectRepayment(e.target.checked)}
-                />
-                Expect repayment
               </label>
             </div>
-          )}
 
-          {error && <p className="text-sm text-red-600">{error}</p>}
+            {isDebtRelated && (
+              <div className="grid grid-cols-1 gap-3 rounded-2xl bg-slate-100 p-4 sm:grid-cols-2">
+                <label className="space-y-1.5 text-xs font-semibold text-slate-600">
+                  Owed by
+                  <input
+                    type="text"
+                    value={counterpartyName}
+                    onChange={(event) =>
+                      setCounterpartyName(event.target.value)
+                    }
+                    placeholder="Who owes you this?"
+                    className="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-base"
+                  />
+                </label>
+                <label className="flex items-center gap-2 self-end pb-2 text-sm font-medium text-slate-700">
+                  <input
+                    type="checkbox"
+                    checked={expectRepayment}
+                    onChange={(event) =>
+                      setExpectRepayment(event.target.checked)
+                    }
+                  />
+                  Expect repayment
+                </label>
+              </div>
+            )}
 
-          <button
-            type="submit"
-            disabled={isSaving}
-            className="w-full rounded-full bg-red-600 px-3 py-3 text-sm font-semibold text-white transition-colors hover:bg-red-700 disabled:opacity-50"
-          >
-            {isSaving ? "Saving..." : "Save transaction"}
-          </button>
-        </form>
-      </div>
+            {error && (
+              <p role="alert" className="text-sm text-red-700">
+                {error}
+              </p>
+            )}
+
+            <div className="sticky bottom-0 -mx-5 bg-white/95 px-5 pt-3 pb-1 backdrop-blur sm:-mx-7 sm:px-7">
+              <button
+                type="submit"
+                disabled={isSaving}
+                className="w-full rounded-xl bg-red-600 px-4 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-red-700 disabled:opacity-50"
+              >
+                {isSaving ? 'Saving...' : 'Save transaction'}
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
     </div>
-  );
+  )
 }

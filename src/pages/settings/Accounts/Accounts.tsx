@@ -1,4 +1,5 @@
-import { Pencil, Trash2, X, Check } from 'lucide-react'
+import { Banknote, Landmark, Pencil, Trash2, X, Check } from 'lucide-react'
+import { SelectField } from '../../../components/SelectField'
 import type { AccountType } from '../../../types/database'
 import { useAccountsViewModel } from './Accounts.viewModel'
 
@@ -23,30 +24,44 @@ export function AccountsSettings() {
   } = useAccountsViewModel()
 
   return (
-    <div className="space-y-6">
-      <h1 className="page-title">Accounts</h1>
+    <div className="space-y-7">
+      <div className="border-b border-slate-200 pb-5">
+        <p className="mb-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-red-700">
+          Where your money lives
+        </p>
+        <h1 className="page-title">Accounts</h1>
+      </div>
 
-      <form onSubmit={handleCreate} className="flex flex-wrap gap-2">
+      <form
+        onSubmit={handleCreate}
+        className="grid gap-3 rounded-2xl bg-[#f5e9c9] p-4 sm:grid-cols-[minmax(0,1fr)_10rem_auto] sm:items-end sm:p-5"
+      >
+        <label className="space-y-1.5 text-xs font-semibold text-slate-700">
+          Account name
         <input
           value={name}
           onChange={(e) => setName(e.target.value)}
           placeholder="Account name (e.g. TPBank, Cash)"
-          className="min-w-0 flex-1 rounded-full border border-slate-300 px-4 py-2 text-sm"
+          className="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm"
         />
-        <select
+        </label>
+        <label className="space-y-1.5 text-xs font-semibold text-slate-700">
+          Account type
+        <SelectField
           value={type}
           onChange={(e) => setType(e.target.value as AccountType)}
-          className="shrink-0 rounded-full border border-slate-300 px-4 py-2 text-sm"
+          wrapperClassName="w-full"
         >
           <option value="bank">Bank</option>
           <option value="cash">Cash</option>
-        </select>
+        </SelectField>
+        </label>
         <button
           type="submit"
           disabled={isCreating}
-          className="shrink-0 rounded-full bg-red-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-red-700 disabled:opacity-50"
+          className="rounded-xl bg-red-600 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-red-700 disabled:opacity-50"
         >
-          Add
+          Add account
         </button>
       </form>
 
@@ -55,36 +70,45 @@ export function AccountsSettings() {
       ) : accounts.length === 0 ? (
         <p className="text-sm text-slate-500">No accounts yet.</p>
       ) : (
-        <ul className="divide-y divide-slate-200 rounded-2xl bg-white px-4 shadow-sm">
+        <ul className="space-y-3">
           {accounts.map((account) => (
             <li
               key={account.id}
-              className="flex flex-wrap items-center justify-between gap-2 py-3"
+              className="grid min-w-0 grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 rounded-2xl bg-white p-3 shadow-sm sm:flex sm:flex-wrap sm:justify-between sm:gap-3 sm:p-5"
             >
-              <div className="flex min-w-0 flex-wrap items-center gap-2">
+              <div className="flex min-w-0 flex-1 items-center gap-3">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-red-700">
+                  {account.type === 'bank' ? <Landmark size={20} /> : <Banknote size={20} />}
+                </span>
+                <div className="min-w-0">
                 {editingId === account.id ? (
                   <input
                     autoFocus
                     value={editingName}
                     onChange={(e) => setEditingName(e.target.value)}
-                    className="min-w-0 rounded border border-slate-300 px-2 py-1 text-sm"
+                    className="min-w-0 rounded-xl border border-slate-300 px-3 py-2 text-sm"
                   />
                 ) : (
-                  <span className="min-w-0 truncate text-sm text-slate-800">
+                  <span className="block min-w-0 truncate text-sm font-semibold text-slate-900">
                     {account.name}
                   </span>
                 )}
-                <span className="shrink-0 rounded bg-slate-100 px-2 py-0.5 text-xs text-slate-500">
-                  {account.type}
-                </span>
-                {!account.is_active && (
-                  <span className="shrink-0 rounded bg-amber-100 px-2 py-0.5 text-xs text-amber-700">
-                    inactive
+                <div className="mt-1 flex flex-wrap items-center gap-2">
+                  <span className="text-xs capitalize text-slate-500">
+                    {account.type}
                   </span>
-                )}
+                  <span className={`rounded-full px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide ${
+                    account.is_active
+                      ? 'bg-green-100 text-green-700'
+                      : 'bg-amber-100 text-amber-700'
+                  }`}>
+                    {account.is_active ? 'Active' : 'Inactive'}
+                  </span>
+                </div>
+                </div>
               </div>
 
-              <div className="flex shrink-0 items-center gap-1">
+              <div className="col-span-2 flex items-center justify-end gap-1 border-t border-slate-100 pt-2 sm:col-span-1 sm:border-0 sm:pt-0">
                 {editingId === account.id ? (
                   <>
                     <button
@@ -106,7 +130,7 @@ export function AccountsSettings() {
                   <>
                     <button
                       onClick={() => toggleActive(account)}
-                      className="rounded px-2 py-1 text-xs text-slate-500 hover:bg-slate-100"
+                      className="rounded-full px-3 py-2 text-xs font-medium text-slate-600 hover:bg-slate-100"
                     >
                       {account.is_active ? 'Disable' : 'Enable'}
                     </button>

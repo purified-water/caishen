@@ -1,4 +1,6 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import { ListFilter } from "lucide-react";
+import { SelectField } from "../../components/SelectField";
 import { formatMonthLabel } from "../../lib/month";
 import { TransactionRow } from "./components/TransactionRow";
 import { useTransactionsViewModel } from "./Transactions.viewModel";
@@ -24,6 +26,7 @@ export function Transactions() {
   } = useTransactionsViewModel();
 
   const sentinelRef = useRef<HTMLDivElement>(null);
+  const [filtersOpen, setFiltersOpen] = useState(false);
 
   useEffect(() => {
     const el = sentinelRef.current;
@@ -40,13 +43,43 @@ export function Transactions() {
 
   return (
     <div className="space-y-6">
-      <h1 className="page-title">Transactions</h1>
+      <div className="flex flex-col gap-4 border-b border-slate-200 pb-5 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p className="mb-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-red-700">
+            Your activity
+          </p>
+          <h1 className="page-title">Transactions</h1>
+        </div>
+        <div className="flex gap-2">
+          <input
+            type="text"
+            value={searchInput}
+            onChange={(e) => setSearchInput(e.target.value)}
+            placeholder="Search notes..."
+            aria-label="Search transaction notes"
+            className="min-w-0 flex-1 rounded-full border border-slate-300 px-4 py-2.5 text-sm sm:w-56 sm:flex-none"
+          />
+          <button
+            type="button"
+            onClick={() => setFiltersOpen((open) => !open)}
+            aria-expanded={filtersOpen}
+            aria-controls="transaction-filters"
+            className="flex items-center gap-2 rounded-full border border-slate-300 px-4 py-2.5 text-sm font-medium text-slate-600 hover:bg-white md:hidden"
+          >
+            <ListFilter size={16} />
+            Filters
+          </button>
+        </div>
+      </div>
 
-      <div className="flex flex-wrap gap-2">
-        <select
+      <div
+        id="transaction-filters"
+        className={`${filtersOpen ? "grid" : "hidden"} grid-cols-1 gap-2 sm:grid-cols-2 md:flex md:flex-wrap`}
+      >
+        <SelectField
           value={monthlyBudgetId}
           onChange={(e) => setMonthlyBudgetId(e.target.value)}
-          className="rounded-full border border-slate-300 px-4 py-2 text-sm"
+          wrapperClassName="w-full md:w-44"
         >
           <option value="">All months</option>
           {budgets.map((b) => (
@@ -54,12 +87,12 @@ export function Transactions() {
               {formatMonthLabel(b.month.slice(0, 7))}
             </option>
           ))}
-        </select>
+        </SelectField>
 
-        <select
+        <SelectField
           value={categoryId}
           onChange={(e) => setCategoryId(e.target.value)}
-          className="rounded-full border border-slate-300 px-4 py-2 text-sm"
+          wrapperClassName="w-full md:w-48"
         >
           <option value="">All categories</option>
           {categories.map((c) => (
@@ -67,12 +100,12 @@ export function Transactions() {
               {c.name}
             </option>
           ))}
-        </select>
+        </SelectField>
 
-        <select
+        <SelectField
           value={accountId}
           onChange={(e) => setAccountId(e.target.value)}
-          className="rounded-full border border-slate-300 px-4 py-2 text-sm"
+          wrapperClassName="w-full md:w-44"
         >
           <option value="">All accounts</option>
           {accounts.map((a) => (
@@ -80,20 +113,12 @@ export function Transactions() {
               {a.name}
             </option>
           ))}
-        </select>
-
-        <input
-          type="text"
-          value={searchInput}
-          onChange={(e) => setSearchInput(e.target.value)}
-          placeholder="Search notes..."
-          className="min-w-0 flex-1 rounded-full border border-slate-300 px-4 py-2 text-sm"
-        />
+        </SelectField>
       </div>
 
-      <div className="overflow-x-auto rounded-2xl bg-white shadow-sm">
-        <table className="w-full min-w-[760px]">
-          <thead>
+      <div className="overflow-x-auto md:rounded-2xl md:bg-white md:shadow-sm">
+        <table className="w-full md:min-w-[760px]">
+          <thead className="hidden md:table-header-group">
             <tr className="border-b border-slate-200 bg-slate-100 text-left">
               <th className="px-3 py-2 text-xs font-medium uppercase text-slate-500">
                 Date
@@ -123,6 +148,12 @@ export function Transactions() {
           </tbody>
         </table>
 
+        <div ref={sentinelRef} className="h-4" />
+        {isFetchingNextPage && (
+          <p className="px-3 py-3 text-center text-xs text-slate-400">
+            Loading more...
+          </p>
+        )}
         {isLoading ? (
           <p className="px-3 py-4 text-sm text-slate-500">Loading...</p>
         ) : transactions.length === 0 ? (
@@ -130,13 +161,6 @@ export function Transactions() {
             No transactions yet.
           </p>
         ) : null}
-
-        <div ref={sentinelRef} className="h-4" />
-        {isFetchingNextPage && (
-          <p className="px-3 py-2 text-center text-xs text-slate-400">
-            Loading more...
-          </p>
-        )}
       </div>
     </div>
   );

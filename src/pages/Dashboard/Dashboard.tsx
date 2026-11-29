@@ -14,6 +14,7 @@ import {
 } from "recharts";
 import { ChartCard } from "../../components/ChartCard";
 import { CurrencyTooltip } from "../../components/CurrencyTooltip";
+import { SelectField } from "../../components/SelectField";
 import { StatCard } from "../../components/StatCard";
 import { COLOR, formatCurrency } from "../../lib/chartFormat";
 import { formatMonthLabel } from "../../lib/month";
@@ -84,42 +85,49 @@ export function Dashboard() {
 
   return (
     <div className="space-y-8">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2">
+      <div className="flex flex-col gap-5 border-b border-slate-200 pb-5 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p className="mb-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-red-700">
+            Your money, at a glance
+          </p>
           <h1 className="page-title">Dashboard</h1>
+        </div>
+        <div className="flex flex-wrap items-center gap-2">
+          {budgets.length > 0 && (
+            <SelectField
+              value={selectedMonthId ?? ""}
+              onChange={(e) => setSelectedMonthId(e.target.value)}
+              wrapperClassName="w-full sm:w-56"
+              className="rounded-full"
+            >
+              {budgets.map((b) => (
+                <option key={b.id} value={b.id}>
+                  {formatMonthLabel(b.month.slice(0, 7))}
+                </option>
+              ))}
+            </SelectField>
+          )}
           <button
             onClick={refresh}
             disabled={refreshing}
             aria-label="Refresh data"
-            className="flex items-center gap-1.5 rounded-full border border-slate-300 px-3 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-100 disabled:opacity-50"
+            className="flex items-center gap-2 rounded-full border border-slate-300 px-4 py-2.5 text-sm font-medium text-slate-600 transition-colors hover:bg-white disabled:opacity-50"
           >
-            <RefreshCw size={14} className={refreshing ? "animate-spin" : ""} />
+            <RefreshCw size={15} className={refreshing ? "animate-spin" : ""} />
+            <span className="hidden sm:inline">Refresh</span>
           </button>
           <button
             onClick={() => setShowPaidForSummary((value) => !value)}
             aria-pressed={showPaidForSummary}
-            className={`rounded-full border px-3 py-2 text-sm font-medium transition-colors ${
+            className={`rounded-full px-4 py-2.5 text-sm font-medium transition-colors ${
               showPaidForSummary
-                ? "border-red-600 bg-red-600 text-white"
-                : "border-slate-300 text-slate-600 hover:bg-slate-100"
+                ? "bg-red-600 text-white"
+                : "border border-slate-300 text-slate-600 hover:bg-white"
             }`}
           >
             Paid For
           </button>
         </div>
-        {budgets.length > 0 && (
-          <select
-            value={selectedMonthId ?? ""}
-            onChange={(e) => setSelectedMonthId(e.target.value)}
-            className="rounded-full border border-slate-300 px-4 py-2 text-sm"
-          >
-            {budgets.map((b) => (
-              <option key={b.id} value={b.id}>
-                {formatMonthLabel(b.month.slice(0, 7))}
-              </option>
-            ))}
-          </select>
-        )}
       </div>
 
       {budgetsLoading ? (
@@ -146,43 +154,52 @@ export function Dashboard() {
                 <span className="text-xs text-slate-500">Selected month</span>
               </div>
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-                <StatCard label="Repaid" value={paidForSummary.repaid} />
+                <StatCard label="Repaid" value={paidForSummary.repaid} variant="income" />
                 <StatCard
                   label="Awaiting repayment"
                   value={paidForSummary.pending}
+                  variant="budget"
                 />
                 <StatCard
                   label="Actual expenses"
                   value={paidForSummary.ordinaryExpense}
                   breakdown={paidForSummary.ordinaryExpenseByAccount}
+                  variant="expense"
                 />
               </div>
             </div>
           )}
 
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+          <div className="grid gap-4 lg:grid-cols-12">
+            <StatCard
+              className="lg:col-span-4"
+              label="Left over"
+              value={kpis.leftOver}
+              tone="negative"
+              breakdown={accountBreakdowns.leftOver}
+              variant="focus"
+            />
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:col-span-8">
             <StatCard
               label="Start balance"
               value={kpis.startBalance}
               breakdown={accountBreakdowns.startBalance}
+              variant="balance"
             />
-            <StatCard label="Total Income" value={kpis.income} />
+            <StatCard label="Total income" value={kpis.income} variant="income" />
             <StatCard
               label="Budgeted"
               value={kpis.budgeted}
               subStat={{ label: "Left to budget", value: kpis.leftToBudget }}
+              variant="budget"
             />
             <StatCard
               label="Total spent"
               value={kpis.expense}
               breakdown={accountBreakdowns.totalSpent}
+              variant="expense"
             />
-            <StatCard
-              label="Left over"
-              value={kpis.leftOver}
-              tone="negative"
-              breakdown={accountBreakdowns.leftOver}
-            />
+            </div>
           </div>
 
           <ChartCard title="Budget vs Actual by category">

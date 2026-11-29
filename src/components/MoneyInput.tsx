@@ -22,6 +22,7 @@ type MoneyInputProps = {
   onBlur?: () => void
   className?: string
   placeholder?: string
+  'aria-label'?: string
 }
 
 /** Plain-number input with thousands separators, no native +/- stepper. */
@@ -31,6 +32,7 @@ export function MoneyInput({
   onBlur,
   className,
   placeholder,
+  'aria-label': ariaLabel,
 }: MoneyInputProps) {
   function handleChange(e: ChangeEvent<HTMLInputElement>) {
     onChange(cleanRaw(e.target.value))
@@ -44,6 +46,7 @@ export function MoneyInput({
       onChange={handleChange}
       onBlur={onBlur}
       placeholder={placeholder}
+      aria-label={ariaLabel}
       className={className}
     />
   )

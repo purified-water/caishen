@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { SelectField } from '../../../components/SelectField'
 import { useCategories } from '../../../hooks/useCategories'
 import { useUpsertBudgetDetail } from '../../../hooks/useMonthlyBudgets'
 import type { AddCategoryToBudgetProps } from '../Budget.types'
@@ -24,10 +25,11 @@ export function AddCategoryToBudget({ monthlyBudgetId, excludeCategoryIds }: Add
 
   return (
     <div className="flex flex-wrap items-center gap-2">
-      <select
+      <SelectField
         value={categoryId}
         onChange={(e) => setCategoryId(e.target.value)}
-        className="min-w-0 flex-1 rounded-full border border-slate-300 px-4 py-2 text-sm"
+        wrapperClassName="min-w-0 flex-1"
+        className="rounded-full"
       >
         <option value="">+ Add category to this month...</option>
         {available.map((c) => (
@@ -35,7 +37,7 @@ export function AddCategoryToBudget({ monthlyBudgetId, excludeCategoryIds }: Add
             {c.name}
           </option>
         ))}
-      </select>
+      </SelectField>
       <button
         onClick={handleAdd}
         disabled={!categoryId || upsertDetail.isPending}

@@ -50,7 +50,7 @@ body {
 
 h1,
 h2 {
-  font-family: "Newsreader Variable", serif;
+  font-family: "Newsreader Variable";
   font-weight: 500;
   letter-spacing: -0.025em;
 }
@@ -102,6 +102,10 @@ textarea:focus-visible {
   button:has(svg) {
     min-width: 2.75rem;
   }
+
+  input.prominent-amount {
+    font-size: 2rem;
+  }
 }
 
 .page-title {
@@ -121,4 +125,54 @@ textarea:focus-visible {
   border-radius: 1.25rem;
   background: #fffdfa;
   box-shadow: 0 10px 30px rgb(40 35 31 / 4%);
+}
+
+.metric-card {
+  min-width: 0;
+  border-radius: 1.4rem;
+  padding: 1.25rem;
+}
+
+.metric-card--balance {
+  background: #f5f0e7;
+}
+
+.metric-card--income {
+  background: #edf4ef;
+}
+
+.metric-card--budget {
+  background: #f5e9c9;
+}
+
+.metric-card--expense {
+  background: #fbefed;
+}
+
+.metric-card--leftover {
+  background: #f4d9d5;
+}
+
+.metric-card--focus {
+  background: #b3261e;
+  color: #fffdfa;
+}
+
+.metric-card--focus .metric-label {
+  color: #f5e9c9;
+}
+
+.metric-card--focus .metric-value,
+.metric-card--focus .metric-detail {
+  color: #fffdfa;
+}
+
+.metric-card--focus .metric-divider {
+  border-color: rgb(255 253 250 / 24%);
+}
+
+@media (max-width: 639px) {
+  .metric-card {
+    padding: 1rem;
+  }
 }

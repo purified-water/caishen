@@ -23,28 +23,25 @@ export function BudgetDetailRow({ detail, monthlyBudgetId }: BudgetDetailRowProp
   }
 
   return (
-    <tr className="border-b border-slate-200 last:border-0">
-      <td className="max-w-40 truncate px-4 py-2 text-sm text-slate-800">
+    <div className="grid min-w-0 grid-cols-[minmax(0,1fr)_minmax(7rem,8rem)_2.75rem] items-center gap-2 border-b border-slate-200 py-2 last:border-0">
+      <span className="min-w-0 break-words text-sm text-slate-800">
         {detail.category.name}
-      </td>
-      <td className="px-4 py-2 text-right">
-        <MoneyInput
-          value={value}
-          onChange={setValue}
-          onBlur={handleBlur}
-          className="w-28 rounded-lg border border-slate-300 px-3 py-2 text-right text-sm"
-        />
-      </td>
-      <td className="px-2 py-2 text-right">
-        <button
-          onClick={() => removeDetail.mutate(detail.id)}
-          title="Remove this category from the month"
-          aria-label="Remove category from budget"
-          className="rounded-full p-2 text-red-600 hover:bg-red-50"
-        >
-          <Trash2 size={16} />
-        </button>
-      </td>
-    </tr>
+      </span>
+      <MoneyInput
+        value={value}
+        onChange={setValue}
+        onBlur={handleBlur}
+        aria-label={`Monthly limit for ${detail.category.name}`}
+        className="w-full min-w-0 rounded-lg border border-slate-300 px-2 py-2 text-right text-sm"
+      />
+      <button
+        onClick={() => removeDetail.mutate(detail.id)}
+        title="Remove this category from the month"
+        aria-label={`Remove ${detail.category.name} from budget`}
+        className="flex h-11 w-11 items-center justify-center rounded-full text-red-600 hover:bg-red-50"
+      >
+        <Trash2 size={16} />
+      </button>
+    </div>
   )
 }
