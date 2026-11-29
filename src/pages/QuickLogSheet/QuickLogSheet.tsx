@@ -86,7 +86,7 @@ export function QuickLogSheet({ onClose }: QuickLogSheetProps) {
                 <select
                   value={fromAccountId}
                   onChange={(e) => setFromAccountId(e.target.value)}
-                  className="w-full rounded border border-slate-300 px-3 py-2 text-sm"
+                  className="w-full rounded border border-slate-300 px-3 py-2 text-base md:text-sm"
                 >
                   <option value="">Select account</option>
                   {activeAccounts.map((a) => (
@@ -103,7 +103,7 @@ export function QuickLogSheet({ onClose }: QuickLogSheetProps) {
                 <select
                   value={toAccountId}
                   onChange={(e) => setToAccountId(e.target.value)}
-                  className="w-full rounded border border-slate-300 px-3 py-2 text-sm"
+                  className="w-full rounded border border-slate-300 px-3 py-2 text-base md:text-sm"
                 >
                   <option value="">Select account</option>
                   {activeAccounts.map((a) => (
@@ -127,7 +127,7 @@ export function QuickLogSheet({ onClose }: QuickLogSheetProps) {
                       ? setFromAccountId(e.target.value)
                       : setToAccountId(e.target.value)
                   }
-                  className="w-full rounded border border-slate-300 px-3 py-2 text-sm"
+                  className="w-full rounded border border-slate-300 px-3 py-2 text-base md:text-sm"
                 >
                   <option value="">Select account</option>
                   {activeAccounts.map((a) => (
@@ -150,7 +150,7 @@ export function QuickLogSheet({ onClose }: QuickLogSheetProps) {
                     setTimeout(() => setShowCategorySuggestions(false), 100)
                   }
                   placeholder="Type to search..."
-                  className="w-full rounded border border-slate-300 px-3 py-2 text-sm"
+                  className="w-full rounded border border-slate-300 px-3 py-2 text-base md:text-sm"
                 />
                 {showCategorySuggestions && categorySuggestions.length > 0 && (
                   <ul className="absolute z-10 mt-1 max-h-40 w-full overflow-y-auto rounded border border-slate-200 bg-white shadow-lg">
@@ -183,7 +183,7 @@ export function QuickLogSheet({ onClose }: QuickLogSheetProps) {
               <MoneyInput
                 value={amount}
                 onChange={setAmount}
-                className="w-full rounded border border-slate-300 px-3 py-2 text-sm"
+                className="w-full rounded border border-slate-300 px-3 py-2 text-base md:text-sm"
               />
             </div>
             <div className="min-w-0 space-y-1">
@@ -192,7 +192,7 @@ export function QuickLogSheet({ onClose }: QuickLogSheetProps) {
                 type="date"
                 value={date}
                 onChange={(e) => setDate(e.target.value)}
-                className="w-full rounded border border-slate-300 px-3 py-2 text-sm"
+                className="w-full rounded border border-slate-300 px-3 py-2 text-base md:text-sm"
               />
             </div>
           </div>
@@ -203,7 +203,7 @@ export function QuickLogSheet({ onClose }: QuickLogSheetProps) {
               type="text"
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              className="w-full rounded border border-slate-300 px-3 py-2 text-sm"
+              className="w-full rounded border border-slate-300 px-3 py-2 text-base md:text-sm"
             />
           </div>
 
@@ -218,7 +218,7 @@ export function QuickLogSheet({ onClose }: QuickLogSheetProps) {
                   value={counterpartyName}
                   onChange={(e) => setCounterpartyName(e.target.value)}
                   placeholder="Who owes you this?"
-                  className="w-full rounded border border-slate-300 px-3 py-2 text-sm"
+                  className="w-full rounded border border-slate-300 px-3 py-2 text-base md:text-sm"
                 />
               </div>
               <label className="flex items-center gap-2 text-sm text-slate-700">

@@ -1,6 +1,9 @@
+import { useState } from "react";
 import type { TransactionWithRelations } from "../../types/database";
 import type { DebtAction } from "./Debts.types";
 import { useDebtsViewModel } from "./Debts.viewModel";
+
+const DEBT_PAGE_SIZE = 10;
 
 const actionButtonClass: Record<DebtAction["variant"], string> = {
   primary: "bg-slate-900 text-white hover:bg-slate-800",
@@ -16,31 +19,89 @@ function DebtRow({
   actions: DebtAction[];
 }) {
   return (
-    <div className="flex items-center justify-between gap-3 border-b border-slate-100 px-3 py-3 last:border-0">
+    <div className="flex flex-col gap-2 border-b border-slate-100 px-3 py-3 last:border-0 md:flex-row md:items-center md:justify-between md:gap-3">
       <div className="min-w-0">
-        <p className="truncate text-sm font-medium text-slate-800">
-          {transaction.counterparty_name || "Unnamed"}
-        </p>
-        <p className="text-xs text-slate-500">
+        <div className="flex items-start justify-between gap-3 md:block">
+          <p className="truncate text-sm font-medium text-slate-800">
+            {transaction.counterparty_name || "Unnamed"}
+          </p>
+          <span className="shrink-0 whitespace-nowrap text-sm font-medium text-slate-800 md:hidden">
+            {Number(transaction.amount).toLocaleString("en-US")}
+          </span>
+        </div>
+        <p className="break-words text-xs text-slate-500 md:truncate">
           {transaction.date} · {transaction.from_account?.name ?? "—"}
           {transaction.description ? ` · ${transaction.description}` : ""}
         </p>
       </div>
-      <div className="flex shrink-0 items-center gap-2">
-        <span className="whitespace-nowrap text-sm font-medium text-slate-800">
+      <div className="flex min-w-0 flex-wrap items-center gap-2 md:shrink-0 md:flex-nowrap">
+        <span className="hidden whitespace-nowrap text-sm font-medium text-slate-800 md:inline">
           {Number(transaction.amount).toLocaleString("en-US")}
         </span>
         {actions.map((action) => (
           <button
             key={action.key}
             onClick={action.onClick}
-            className={`whitespace-nowrap rounded px-2.5 py-1.5 text-xs font-medium ${actionButtonClass[action.variant]}`}
+            className={`min-h-10 shrink-0 whitespace-nowrap rounded px-2.5 py-2 text-xs font-medium md:min-h-0 md:py-1.5 ${actionButtonClass[action.variant]}`}
           >
             {action.label}
           </button>
         ))}
       </div>
     </div>
+  );
+}
+
+function DebtSection({
+  title,
+  transactions,
+  emptyMessage,
+  getDebtActions,
+}: {
+  title: string;
+  transactions: TransactionWithRelations[];
+  emptyMessage?: string;
+  getDebtActions: (transaction: TransactionWithRelations) => DebtAction[];
+}) {
+  const [visibleCount, setVisibleCount] = useState(DEBT_PAGE_SIZE);
+  const visibleTransactions = transactions.slice(0, visibleCount);
+
+  return (
+    <section className="rounded border border-slate-200 bg-white">
+      <h2 className="border-b border-slate-200 px-3 py-2 text-sm font-medium text-slate-700">
+        {title} ({transactions.length})
+      </h2>
+      {transactions.length === 0 ? (
+        emptyMessage && (
+          <p className="px-3 py-4 text-sm text-slate-500">{emptyMessage}</p>
+        )
+      ) : (
+        <>
+          {visibleTransactions.map((transaction) => (
+            <DebtRow
+              key={transaction.id}
+              transaction={transaction}
+              actions={getDebtActions(transaction)}
+            />
+          ))}
+          {visibleCount < transactions.length && (
+            <div className="border-t border-slate-100 px-3 py-2">
+              <button
+                type="button"
+                onClick={() =>
+                  setVisibleCount((count) =>
+                    Math.min(count + DEBT_PAGE_SIZE, transactions.length),
+                  )
+                }
+                className="min-h-10 rounded px-3 text-sm font-medium text-slate-700 hover:bg-slate-100"
+              >
+                Show more
+              </button>
+            </div>
+          )}
+        </>
+      )}
+    </section>
   );
 }
 
@@ -69,46 +130,27 @@ export function Debts() {
         <p className="text-sm text-slate-500">Loading...</p>
       ) : (
         <>
-          <section className="rounded border border-slate-200 bg-white">
-            <h2 className="border-b border-slate-200 px-3 py-2 text-sm font-medium text-slate-700">
-              Unpaid ({unpaid.length})
-            </h2>
-            {unpaid.length === 0 ? (
-              <p className="px-3 py-4 text-sm text-slate-500">
-                Nobody owes you right now.
-              </p>
-            ) : (
-              unpaid.map((t) => (
-                <DebtRow key={t.id} transaction={t} actions={getDebtActions(t)} />
-              ))
-            )}
-          </section>
+          <DebtSection
+            title="Unpaid"
+            transactions={unpaid}
+            emptyMessage="Nobody owes you right now."
+            getDebtActions={getDebtActions}
+          />
 
           {noReturn.length > 0 && (
-            <section className="rounded border border-slate-200 bg-white">
-              <h2 className="border-b border-slate-200 px-3 py-2 text-sm font-medium text-slate-700">
-                No return ({noReturn.length})
-              </h2>
-              {noReturn.map((t) => (
-                <DebtRow key={t.id} transaction={t} actions={getDebtActions(t)} />
-              ))}
-            </section>
+            <DebtSection
+              title="No return"
+              transactions={noReturn}
+              getDebtActions={getDebtActions}
+            />
           )}
 
-          <section className="rounded border border-slate-200 bg-white">
-            <h2 className="border-b border-slate-200 px-3 py-2 text-sm font-medium text-slate-700">
-              Paid ({paid.length})
-            </h2>
-            {paid.length === 0 ? (
-              <p className="px-3 py-4 text-sm text-slate-500">
-                No settled debts yet.
-              </p>
-            ) : (
-              paid.map((t) => (
-                <DebtRow key={t.id} transaction={t} actions={getDebtActions(t)} />
-              ))
-            )}
-          </section>
+          <DebtSection
+            title="Paid"
+            transactions={paid}
+            emptyMessage="No settled debts yet."
+            getDebtActions={getDebtActions}
+          />
         </>
       )}
 
