@@ -1,20 +1,19 @@
 export const COLOR = {
-  blue: "#2a78d6",
-  orange: "#eb6834",
-  aqua: "#1baf7a",
-  yellow: "#eda100",
-  magenta: "#e87ba4",
-  muted: "#898781",
-  grid: "#e1e0d9",
-  axis: "#c3c2b7",
+  red: "#B3261E",
+  gold: "#C9972F",
+  green: "#38745B",
+  blue: "#547084",
+  muted: "#998D7D",
+  grid: "#E8DFD2",
+  axis: "#756B60",
 };
 
 export const CATEGORY_COLORS = [
+  COLOR.red,
+  COLOR.gold,
+  COLOR.green,
   COLOR.blue,
-  COLOR.orange,
-  COLOR.aqua,
-  COLOR.yellow,
-  COLOR.magenta,
+  COLOR.muted,
 ];
 
 export function formatCurrency(value: number) {

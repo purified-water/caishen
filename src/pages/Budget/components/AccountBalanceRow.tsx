@@ -24,7 +24,7 @@ export function AccountBalanceRow({ balance, monthlyBudgetId }: AccountBalanceRo
         value={value}
         onChange={setValue}
         onBlur={handleBlur}
-        className="w-36 shrink-0 rounded border border-slate-300 px-2 py-1 text-right text-sm"
+        className="w-36 shrink-0 rounded-lg border border-slate-300 px-3 py-2 text-right text-sm"
       />
     </div>
   )

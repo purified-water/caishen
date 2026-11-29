@@ -16,8 +16,8 @@ export default defineConfig({
         name: "Caishen",
         short_name: "Caishen",
         description: "Personal finance tracker",
-        theme_color: "#0f172a",
-        background_color: "#0f172a",
+        theme_color: "#B3261E",
+        background_color: "#FAF7F0",
         display: "standalone",
         start_url: "/",
         icons: [

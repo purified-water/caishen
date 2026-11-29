@@ -6,7 +6,7 @@ import { useDebtsViewModel } from "./Debts.viewModel";
 const DEBT_PAGE_SIZE = 10;
 
 const actionButtonClass: Record<DebtAction["variant"], string> = {
-  primary: "bg-slate-900 text-white hover:bg-slate-800",
+  primary: "bg-red-600 text-white hover:bg-red-700",
   default: "border border-slate-300 text-slate-600 hover:bg-slate-100",
   danger: "border border-red-200 text-red-600 hover:bg-red-50",
 };
@@ -19,10 +19,10 @@ function DebtRow({
   actions: DebtAction[];
 }) {
   return (
-    <div className="flex flex-col gap-2 border-b border-slate-100 px-3 py-3 last:border-0 md:flex-row md:items-center md:justify-between md:gap-3">
+    <div className="flex flex-col gap-2 border-b border-slate-200 px-1 py-4 last:border-0 md:flex-row md:items-center md:justify-between md:gap-3">
       <div className="min-w-0">
         <div className="flex items-start justify-between gap-3 md:block">
-          <p className="truncate text-sm font-medium text-slate-800">
+          <p className="truncate text-sm font-semibold text-slate-800">
             {transaction.counterparty_name || "Unnamed"}
           </p>
           <span className="shrink-0 whitespace-nowrap text-sm font-medium text-slate-800 md:hidden">
@@ -42,7 +42,7 @@ function DebtRow({
           <button
             key={action.key}
             onClick={action.onClick}
-            className={`min-h-10 shrink-0 whitespace-nowrap rounded px-2.5 py-2 text-xs font-medium md:min-h-0 md:py-1.5 ${actionButtonClass[action.variant]}`}
+            className={`min-h-10 shrink-0 whitespace-nowrap rounded-full px-3 py-2 text-xs font-semibold transition-colors md:min-h-0 md:py-1.5 ${actionButtonClass[action.variant]}`}
           >
             {action.label}
           </button>
@@ -67,13 +67,13 @@ function DebtSection({
   const visibleTransactions = transactions.slice(0, visibleCount);
 
   return (
-    <section className="rounded border border-slate-200 bg-white">
-      <h2 className="border-b border-slate-200 px-3 py-2 text-sm font-medium text-slate-700">
+    <section className="border-t border-slate-300 pt-4">
+      <h2 className="mb-1 font-display text-xl font-medium text-slate-900">
         {title} ({transactions.length})
       </h2>
       {transactions.length === 0 ? (
         emptyMessage && (
-          <p className="px-3 py-4 text-sm text-slate-500">{emptyMessage}</p>
+          <p className="py-3 text-sm text-slate-500">{emptyMessage}</p>
         )
       ) : (
         <>
@@ -85,7 +85,7 @@ function DebtSection({
             />
           ))}
           {visibleCount < transactions.length && (
-            <div className="border-t border-slate-100 px-3 py-2">
+            <div className="border-t border-slate-200 pt-2">
               <button
                 type="button"
                 onClick={() =>
@@ -93,7 +93,7 @@ function DebtSection({
                     Math.min(count + DEBT_PAGE_SIZE, transactions.length),
                   )
                 }
-                className="min-h-10 rounded px-3 text-sm font-medium text-slate-700 hover:bg-slate-100"
+                className="min-h-10 rounded-full px-4 text-sm font-semibold text-red-700 hover:bg-red-50"
               >
                 Show more
               </button>
@@ -123,8 +123,8 @@ export function Debts() {
   } = useDebtsViewModel();
 
   return (
-    <div className="space-y-6">
-      <h1 className="text-xl font-semibold text-slate-900">Debts</h1>
+    <div className="space-y-7">
+      <h1 className="page-title">Debts</h1>
 
       {isLoading ? (
         <p className="text-sm text-slate-500">Loading...</p>
@@ -156,7 +156,7 @@ export function Debts() {
 
       {settleDialog && (
         <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/40 md:items-center md:p-4">
-          <div className="w-full max-w-sm rounded-t-2xl bg-white p-5 shadow-lg md:rounded-2xl">
+          <div className="app-surface w-full max-w-sm rounded-t-2xl p-5 shadow-xl md:rounded-2xl">
             <h2 className="mb-4 text-lg font-semibold text-slate-900">
               Mark as paid
             </h2>
@@ -168,7 +168,7 @@ export function Debts() {
                 <select
                   value={settleDialog.accountId}
                   onChange={(e) => updateSettleAccountId(e.target.value)}
-                  className="w-full rounded border border-slate-300 px-3 py-2 text-sm"
+                  className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
                 >
                   <option value="">Select account</option>
                   {activeAccounts.map((a) => (
@@ -186,7 +186,7 @@ export function Debts() {
                   type="date"
                   value={settleDialog.date}
                   onChange={(e) => updateSettleDate(e.target.value)}
-                  className="w-full rounded border border-slate-300 px-3 py-2 text-sm"
+                  className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
                 />
               </div>
 
@@ -195,14 +195,14 @@ export function Debts() {
               <div className="flex gap-2 pt-2">
                 <button
                   onClick={closeSettleDialog}
-                  className="flex-1 rounded border border-slate-300 px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100"
+                  className="flex-1 rounded-full border border-slate-300 px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100"
                 >
                   Cancel
                 </button>
                 <button
                   onClick={confirmSettle}
                   disabled={isSettling}
-                  className="flex-1 rounded bg-slate-900 px-3 py-2 text-sm font-medium text-white disabled:opacity-50"
+                  className="flex-1 rounded-full bg-red-600 px-3 py-2 text-sm font-medium text-white disabled:opacity-50"
                 >
                   {isSettling ? "Saving..." : "Confirm"}
                 </button>

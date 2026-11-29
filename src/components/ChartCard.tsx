@@ -6,9 +6,9 @@ export function ChartCard({
   children: React.ReactNode;
 }) {
   return (
-    <div className="rounded border border-slate-200 bg-white p-4">
-      <h2 className="mb-3 text-sm font-semibold text-slate-900">{title}</h2>
+    <section className="app-surface p-4 sm:p-6">
+      <h2 className="mb-4 text-xl font-medium text-slate-900">{title}</h2>
       {children}
-    </div>
+    </section>
   );
 }

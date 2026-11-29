@@ -25,11 +25,11 @@ export function Budget() {
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h1 className="text-xl font-semibold text-slate-900">Budget</h1>
+        <h1 className="page-title">Budget</h1>
         <button
           onClick={handleCreateMonth}
           disabled={isCreatingBudget}
-          className="rounded bg-slate-900 px-4 py-2 text-sm font-medium text-white disabled:opacity-50"
+          className="rounded-full bg-red-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-red-700 disabled:opacity-50"
         >
           + Create new month
         </button>
@@ -49,7 +49,7 @@ export function Budget() {
             <select
               value={selectedMonthId ?? ''}
               onChange={(e) => setSelectedMonthId(e.target.value)}
-              className="rounded border border-slate-300 px-3 py-2 text-sm"
+              className="rounded-full border border-slate-300 px-4 py-2 text-sm"
             >
               {budgets.map((b) => (
                 <option key={b.id} value={b.id}>
@@ -61,7 +61,7 @@ export function Budget() {
               <button
                 onClick={handleDeleteMonth}
                 disabled={isDeletingBudget}
-                className="rounded border border-red-200 px-3 py-2 text-sm font-medium text-red-600 hover:bg-red-50 disabled:opacity-50"
+                className="rounded-full border border-red-200 px-4 py-2 text-sm font-medium text-red-600 hover:bg-red-50 disabled:opacity-50"
               >
                 Delete month
               </button>
@@ -71,7 +71,7 @@ export function Budget() {
           {selectedBudget && (
             <div className="space-y-4">
               <div className="space-y-2">
-                <span className="text-sm font-medium text-slate-700">
+                <span className="font-display text-lg font-medium text-slate-900">
                   Start Balance by account
                 </span>
                 {balancesLoading ? (
@@ -81,7 +81,7 @@ export function Budget() {
                     No active accounts yet. Add one in Accounts settings.
                   </p>
                 ) : (
-                  <div className="space-y-2 rounded border border-slate-200 bg-white p-3">
+                  <div className="space-y-2 rounded-2xl bg-white px-4 py-3 shadow-sm">
                     {accountBalances.map((b) => (
                       <AccountBalanceRow
                         key={b.id}
@@ -108,10 +108,10 @@ export function Budget() {
                   No expense categories to budget yet.
                 </p>
               ) : (
-                <div className="overflow-x-auto rounded border border-slate-200 bg-white">
+                <div className="overflow-x-auto rounded-2xl bg-white shadow-sm">
                   <table className="w-full">
                     <thead>
-                      <tr className="border-b border-slate-200 bg-slate-50">
+                      <tr className="border-b border-slate-200 bg-slate-100">
                         <th className="px-4 py-2 text-left text-xs font-medium uppercase text-slate-500">
                           Category
                         </th>

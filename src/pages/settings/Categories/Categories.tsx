@@ -23,21 +23,21 @@ export function CategoriesSettings() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-xl font-semibold text-slate-900">Categories</h1>
+      <h1 className="page-title">Categories</h1>
 
       <div className="flex gap-2">
         <button
           onClick={() => setTab('expense')}
-          className={`rounded px-3 py-1.5 text-sm font-medium ${
-            tab === 'expense' ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-600'
+          className={`rounded-full px-4 py-2 text-sm font-semibold transition-colors ${
+            tab === 'expense' ? 'bg-red-600 text-white' : 'bg-slate-100 text-slate-600'
           }`}
         >
           Expense
         </button>
         <button
           onClick={() => setTab('income')}
-          className={`rounded px-3 py-1.5 text-sm font-medium ${
-            tab === 'income' ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-600'
+          className={`rounded-full px-4 py-2 text-sm font-semibold transition-colors ${
+            tab === 'income' ? 'bg-red-600 text-white' : 'bg-slate-100 text-slate-600'
           }`}
         >
           Income
@@ -49,12 +49,12 @@ export function CategoriesSettings() {
           value={name}
           onChange={(e) => setName(e.target.value)}
           placeholder={`${tab === 'expense' ? 'Expense' : 'Income'} category name`}
-          className="min-w-0 flex-1 rounded border border-slate-300 px-3 py-2 text-sm"
+          className="min-w-0 flex-1 rounded-full border border-slate-300 px-4 py-2 text-sm"
         />
         <button
           type="submit"
           disabled={isCreating}
-          className="shrink-0 rounded bg-slate-900 px-4 py-2 text-sm font-medium text-white disabled:opacity-50"
+          className="shrink-0 rounded-full bg-red-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-red-700 disabled:opacity-50"
         >
           Add
         </button>
@@ -65,11 +65,11 @@ export function CategoriesSettings() {
       ) : filtered.length === 0 ? (
         <p className="text-sm text-slate-500">No categories yet.</p>
       ) : (
-        <ul className="divide-y divide-slate-200 rounded border border-slate-200 bg-white">
+        <ul className="divide-y divide-slate-200 rounded-2xl bg-white px-4 shadow-sm">
           {filtered.map((category) => (
             <li
               key={category.id}
-              className="flex items-center justify-between gap-2 px-4 py-2.5"
+              className="flex items-center justify-between gap-2 py-3"
             >
               {editingId === category.id ? (
                 <input
@@ -102,12 +102,14 @@ export function CategoriesSettings() {
                   <>
                     <button
                       onClick={() => saveEdit(category)}
+                      aria-label={`Save ${category.name}`}
                       className="rounded p-1.5 text-green-600 hover:bg-green-50"
                     >
                       <Check size={16} />
                     </button>
                     <button
                       onClick={cancelEdit}
+                      aria-label="Cancel editing category"
                       className="rounded p-1.5 text-slate-500 hover:bg-slate-100"
                     >
                       <X size={16} />
@@ -117,12 +119,14 @@ export function CategoriesSettings() {
                   <>
                     <button
                       onClick={() => startEdit(category)}
+                      aria-label={`Edit ${category.name}`}
                       className="rounded p-1.5 text-slate-500 hover:bg-slate-100"
                     >
                       <Pencil size={16} />
                     </button>
                     <button
                       onClick={() => handleDelete(category.id)}
+                      aria-label={`Delete ${category.name}`}
                       className="rounded p-1.5 text-red-500 hover:bg-red-50"
                     >
                       <Trash2 size={16} />

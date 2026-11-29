@@ -24,19 +24,19 @@ export function AccountsSettings() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-xl font-semibold text-slate-900">Accounts</h1>
+      <h1 className="page-title">Accounts</h1>
 
       <form onSubmit={handleCreate} className="flex flex-wrap gap-2">
         <input
           value={name}
           onChange={(e) => setName(e.target.value)}
           placeholder="Account name (e.g. TPBank, Cash)"
-          className="min-w-0 flex-1 rounded border border-slate-300 px-3 py-2 text-sm"
+          className="min-w-0 flex-1 rounded-full border border-slate-300 px-4 py-2 text-sm"
         />
         <select
           value={type}
           onChange={(e) => setType(e.target.value as AccountType)}
-          className="shrink-0 rounded border border-slate-300 px-3 py-2 text-sm"
+          className="shrink-0 rounded-full border border-slate-300 px-4 py-2 text-sm"
         >
           <option value="bank">Bank</option>
           <option value="cash">Cash</option>
@@ -44,7 +44,7 @@ export function AccountsSettings() {
         <button
           type="submit"
           disabled={isCreating}
-          className="shrink-0 rounded bg-slate-900 px-4 py-2 text-sm font-medium text-white disabled:opacity-50"
+          className="shrink-0 rounded-full bg-red-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-red-700 disabled:opacity-50"
         >
           Add
         </button>
@@ -55,11 +55,11 @@ export function AccountsSettings() {
       ) : accounts.length === 0 ? (
         <p className="text-sm text-slate-500">No accounts yet.</p>
       ) : (
-        <ul className="divide-y divide-slate-200 rounded border border-slate-200 bg-white">
+        <ul className="divide-y divide-slate-200 rounded-2xl bg-white px-4 shadow-sm">
           {accounts.map((account) => (
             <li
               key={account.id}
-              className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5"
+              className="flex flex-wrap items-center justify-between gap-2 py-3"
             >
               <div className="flex min-w-0 flex-wrap items-center gap-2">
                 {editingId === account.id ? (
@@ -89,12 +89,14 @@ export function AccountsSettings() {
                   <>
                     <button
                       onClick={() => saveEdit(account)}
+                      aria-label={`Save ${account.name}`}
                       className="rounded p-1.5 text-green-600 hover:bg-green-50"
                     >
                       <Check size={16} />
                     </button>
                     <button
                       onClick={cancelEdit}
+                      aria-label="Cancel editing account"
                       className="rounded p-1.5 text-slate-500 hover:bg-slate-100"
                     >
                       <X size={16} />
@@ -110,12 +112,14 @@ export function AccountsSettings() {
                     </button>
                     <button
                       onClick={() => startEdit(account)}
+                      aria-label={`Edit ${account.name}`}
                       className="rounded p-1.5 text-slate-500 hover:bg-slate-100"
                     >
                       <Pencil size={16} />
                     </button>
                     <button
                       onClick={() => handleDelete(account.id)}
+                      aria-label={`Delete ${account.name}`}
                       className="rounded p-1.5 text-red-500 hover:bg-red-50"
                     >
                       <Trash2 size={16} />

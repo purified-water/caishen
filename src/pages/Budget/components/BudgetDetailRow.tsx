@@ -23,7 +23,7 @@ export function BudgetDetailRow({ detail, monthlyBudgetId }: BudgetDetailRowProp
   }
 
   return (
-    <tr className="border-b border-slate-100 last:border-0">
+    <tr className="border-b border-slate-200 last:border-0">
       <td className="max-w-40 truncate px-4 py-2 text-sm text-slate-800">
         {detail.category.name}
       </td>
@@ -32,14 +32,15 @@ export function BudgetDetailRow({ detail, monthlyBudgetId }: BudgetDetailRowProp
           value={value}
           onChange={setValue}
           onBlur={handleBlur}
-          className="w-28 rounded border border-slate-300 px-2 py-1 text-right text-sm"
+          className="w-28 rounded-lg border border-slate-300 px-3 py-2 text-right text-sm"
         />
       </td>
       <td className="px-2 py-2 text-right">
         <button
           onClick={() => removeDetail.mutate(detail.id)}
           title="Remove this category from the month"
-          className="rounded p-1.5 text-red-500 hover:bg-red-50"
+          aria-label="Remove category from budget"
+          className="rounded-full p-2 text-red-600 hover:bg-red-50"
         >
           <Trash2 size={16} />
         </button>

@@ -39,14 +39,14 @@ export function Transactions() {
   }, [fetchNextPage, hasNextPage, isFetchingNextPage]);
 
   return (
-    <div className="space-y-4">
-      <h1 className="text-xl font-semibold text-slate-900">Transactions</h1>
+    <div className="space-y-6">
+      <h1 className="page-title">Transactions</h1>
 
       <div className="flex flex-wrap gap-2">
         <select
           value={monthlyBudgetId}
           onChange={(e) => setMonthlyBudgetId(e.target.value)}
-          className="rounded border border-slate-300 px-3 py-2 text-sm"
+          className="rounded-full border border-slate-300 px-4 py-2 text-sm"
         >
           <option value="">All months</option>
           {budgets.map((b) => (
@@ -59,7 +59,7 @@ export function Transactions() {
         <select
           value={categoryId}
           onChange={(e) => setCategoryId(e.target.value)}
-          className="rounded border border-slate-300 px-3 py-2 text-sm"
+          className="rounded-full border border-slate-300 px-4 py-2 text-sm"
         >
           <option value="">All categories</option>
           {categories.map((c) => (
@@ -72,7 +72,7 @@ export function Transactions() {
         <select
           value={accountId}
           onChange={(e) => setAccountId(e.target.value)}
-          className="rounded border border-slate-300 px-3 py-2 text-sm"
+          className="rounded-full border border-slate-300 px-4 py-2 text-sm"
         >
           <option value="">All accounts</option>
           {accounts.map((a) => (
@@ -87,14 +87,14 @@ export function Transactions() {
           value={searchInput}
           onChange={(e) => setSearchInput(e.target.value)}
           placeholder="Search notes..."
-          className="min-w-0 flex-1 rounded border border-slate-300 px-3 py-2 text-sm"
+          className="min-w-0 flex-1 rounded-full border border-slate-300 px-4 py-2 text-sm"
         />
       </div>
 
-      <div className="overflow-x-auto rounded border border-slate-200 bg-white">
-        <table className="w-full">
+      <div className="overflow-x-auto rounded-2xl bg-white shadow-sm">
+        <table className="w-full min-w-[760px]">
           <thead>
-            <tr className="border-b border-slate-200 bg-slate-50 text-left">
+            <tr className="border-b border-slate-200 bg-slate-100 text-left">
               <th className="px-3 py-2 text-xs font-medium uppercase text-slate-500">
                 Date
               </th>

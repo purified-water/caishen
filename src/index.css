@@ -1,5 +1,124 @@
 @import "tailwindcss";
 
+@theme {
+  --font-sans: "DM Sans Variable";
+  --font-display: "Newsreader Variable";
+
+  --color-white: #fffdfa;
+  --color-slate-50: #faf7f0;
+  --color-slate-100: #f5f0e7;
+  --color-slate-200: #e8dfd2;
+  --color-slate-300: #d7cfc4;
+  --color-slate-400: #a69a8e;
+  --color-slate-500: #756b60;
+  --color-slate-600: #5e554c;
+  --color-slate-700: #453c34;
+  --color-slate-800: #332b25;
+  --color-slate-900: #28231f;
+
+  --color-red-50: #fbefed;
+  --color-red-100: #f4d9d5;
+  --color-red-200: #e8b3ab;
+  --color-red-500: #c64035;
+  --color-red-600: #b3261e;
+  --color-red-700: #8e211b;
+
+  --color-green-50: #edf4ef;
+  --color-green-100: #d7e8dc;
+  --color-green-600: #38745b;
+  --color-green-700: #2b5b47;
+
+  --color-amber-100: #f5e9c9;
+  --color-amber-700: #765515;
+
+  --radius-sm: 0.65rem;
+  --radius-md: 0.85rem;
+  --radius-lg: 1.15rem;
+  --radius-xl: 1.4rem;
+  --radius-2xl: 1.7rem;
+}
+
+@layer base {
 body {
   margin: 0;
+  min-width: 320px;
+  background-color: #faf7f0;
+  color: #28231f;
+  font-family: "DM Sans Variable";
+  font-variant-numeric: tabular-nums;
+}
+
+h1,
+h2 {
+  font-family: "Newsreader Variable", serif;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+}
+
+button {
+  cursor: pointer;
+}
+
+input:not([type="checkbox"]),
+select,
+textarea {
+  border-color: #d7cfc4;
+  border-radius: 0.65rem;
+  background-color: #fffdfa;
+  color: #28231f;
+}
+
+input[type="checkbox"] {
+  accent-color: #b3261e;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #c9972f;
+  outline-offset: 2px;
+}
+
+::selection {
+  background-color: #f5e9c9;
+  color: #28231f;
+}
+}
+
+@media (max-width: 767px) {
+  input:not([type="checkbox"]),
+  select,
+  textarea {
+    min-height: 2.75rem;
+    font-size: 16px;
+  }
+
+  button {
+    min-height: 2.75rem;
+  }
+
+  button:has(svg) {
+    min-width: 2.75rem;
+  }
+}
+
+.page-title {
+  color: #28231f;
+  font-size: clamp(2rem, 3.2vw, 2.6rem);
+  line-height: 1;
+}
+
+.auth-title {
+  color: #28231f;
+  font-size: 1.75rem;
+  line-height: 1.1;
+}
+
+.app-surface {
+  border: 1px solid #e8dfd2;
+  border-radius: 1.25rem;
+  background: #fffdfa;
+  box-shadow: 0 10px 30px rgb(40 35 31 / 4%);
 }

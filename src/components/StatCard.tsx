@@ -14,10 +14,10 @@ export function StatCard({
   subStat?: { label: string; value: number };
 }) {
   return (
-    <div className="rounded border border-slate-200 bg-white p-4">
-      <p className="text-xs font-medium uppercase text-slate-500">{label}</p>
+    <div className="min-w-0 border-b border-slate-200 px-1 py-3 sm:border-b-0 sm:py-2">
+      <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-500">{label}</p>
       <p
-        className={`mt-1 text-lg font-semibold ${tone === "negative" && value < 0 ? "text-red-600" : "text-slate-900"}`}
+        className={`mt-1 text-xl font-semibold tracking-tight sm:text-2xl ${tone === "negative" && value < 0 ? "text-red-600" : "text-slate-900"}`}
       >
         {formatCurrency(value)}
       </p>
@@ -33,10 +33,10 @@ export function StatCard({
       )}
       {subStat && (
         <div className="mt-1.5 border-t border-slate-100 pt-1.5">
-          <p className="text-xs font-medium uppercase text-slate-500">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-slate-500">
             {subStat.label}
           </p>
-          <p className="mt-1 text-lg font-semibold text-slate-900">
+          <p className="mt-1 text-lg font-semibold tracking-tight text-slate-900">
             {formatCurrency(subStat.value)}
           </p>
         </div>

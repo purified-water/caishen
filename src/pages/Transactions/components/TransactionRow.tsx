@@ -90,7 +90,7 @@ export function TransactionRow({ transaction }: TransactionRowProps) {
   if (editing) {
     return (
       <>
-        <tr className="border-b border-slate-100 bg-slate-50 last:border-0">
+        <tr className="border-b border-slate-200 bg-slate-50 last:border-0">
           <td className="px-3 py-2">
             <input
               type="date"
@@ -189,19 +189,22 @@ export function TransactionRow({ transaction }: TransactionRowProps) {
             <div className="flex items-center gap-1">
               <button
                 onClick={handleSave}
-                className="rounded p-1.5 text-green-600 hover:bg-green-100"
+                aria-label="Save transaction changes"
+                className="rounded-full p-2 text-green-600 hover:bg-green-100"
               >
                 <Check size={16} />
               </button>
               <button
                 onClick={() => setEditing(false)}
-                className="rounded p-1.5 text-slate-500 hover:bg-slate-200"
+                aria-label="Cancel editing"
+                className="rounded-full p-2 text-slate-500 hover:bg-slate-200"
               >
                 <X size={16} />
               </button>
               <button
                 onClick={handleDelete}
-                className="rounded p-1.5 text-red-500 hover:bg-red-100"
+                aria-label="Delete transaction"
+                className="rounded-full p-2 text-red-600 hover:bg-red-100"
               >
                 <Trash2 size={16} />
               </button>
@@ -209,9 +212,9 @@ export function TransactionRow({ transaction }: TransactionRowProps) {
           </td>
         </tr>
         {isDebtRelated && (
-          <tr className="border-b border-slate-100 bg-slate-50 last:border-0">
+          <tr className="border-b border-slate-200 bg-slate-50 last:border-0">
             <td colSpan={7} className="px-3 pb-3">
-              <div className="flex flex-wrap items-center gap-3 rounded border border-slate-200 bg-white p-2">
+              <div className="flex flex-wrap items-center gap-3 rounded-xl bg-white p-3">
                 <input
                   type="text"
                   value={counterpartyName}
@@ -252,7 +255,7 @@ export function TransactionRow({ transaction }: TransactionRowProps) {
   return (
     <tr
       onClick={startEdit}
-      className="cursor-pointer border-b border-slate-100 last:border-0 hover:bg-slate-50"
+      className="cursor-pointer border-b border-slate-200 last:border-0 hover:bg-slate-50"
     >
       <td className="whitespace-nowrap px-3 py-2 text-sm text-slate-600">
         {transaction.date}
@@ -267,7 +270,7 @@ export function TransactionRow({ transaction }: TransactionRowProps) {
         {/* Debt-related category: badge shows Paid / Unpaid / No return (see Debts page) */}
         {transaction.category?.is_debt_related && (
           <span
-            className={`ml-2 whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-medium ${
+            className={`ml-2 whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-semibold ${
               transaction.is_settled
                 ? "bg-green-100 text-green-700"
                 : transaction.expect_repayment

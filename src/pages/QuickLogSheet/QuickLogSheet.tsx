@@ -44,14 +44,15 @@ export function QuickLogSheet({ onClose }: QuickLogSheetProps) {
 
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/40 md:items-center md:p-4">
-      <div className="max-h-[90vh] w-full max-w-md overflow-y-auto rounded-t-2xl bg-white p-5 shadow-lg md:rounded-2xl">
+      <div className="app-surface max-h-[90vh] w-full max-w-md overflow-y-auto rounded-t-2xl p-5 shadow-xl md:rounded-2xl">
         <div className="mb-4 flex items-center justify-between">
-          <h2 className="text-lg font-semibold text-slate-900">
+          <h2 className="font-display text-2xl font-medium text-slate-900">
             Add transaction
           </h2>
           <button
             onClick={onClose}
-            className="rounded p-1.5 text-slate-500 hover:bg-slate-100"
+            aria-label="Close add transaction"
+            className="rounded-full p-2 text-slate-500 hover:bg-slate-100"
           >
             <X size={18} />
           </button>
@@ -65,9 +66,9 @@ export function QuickLogSheet({ onClose }: QuickLogSheetProps) {
                   key={t}
                   type="button"
                   onClick={() => setType(t)}
-                  className={`flex-1 rounded px-3 py-2 text-sm font-medium ${
+                  className={`flex-1 rounded-full px-3 py-2.5 text-sm font-semibold transition-colors ${
                     type === t
-                      ? "bg-slate-900 text-white"
+                      ? "bg-red-600 text-white"
                       : "bg-slate-100 text-slate-600"
                   }`}
                 >
@@ -86,7 +87,7 @@ export function QuickLogSheet({ onClose }: QuickLogSheetProps) {
                 <select
                   value={fromAccountId}
                   onChange={(e) => setFromAccountId(e.target.value)}
-                  className="w-full rounded border border-slate-300 px-3 py-2 text-base md:text-sm"
+                  className="w-full rounded-xl border border-slate-300 px-3 py-2 text-base md:text-sm"
                 >
                   <option value="">Select account</option>
                   {activeAccounts.map((a) => (
@@ -103,7 +104,7 @@ export function QuickLogSheet({ onClose }: QuickLogSheetProps) {
                 <select
                   value={toAccountId}
                   onChange={(e) => setToAccountId(e.target.value)}
-                  className="w-full rounded border border-slate-300 px-3 py-2 text-base md:text-sm"
+                  className="w-full rounded-xl border border-slate-300 px-3 py-2 text-base md:text-sm"
                 >
                   <option value="">Select account</option>
                   {activeAccounts.map((a) => (
@@ -127,7 +128,7 @@ export function QuickLogSheet({ onClose }: QuickLogSheetProps) {
                       ? setFromAccountId(e.target.value)
                       : setToAccountId(e.target.value)
                   }
-                  className="w-full rounded border border-slate-300 px-3 py-2 text-base md:text-sm"
+                  className="w-full rounded-xl border border-slate-300 px-3 py-2 text-base md:text-sm"
                 >
                   <option value="">Select account</option>
                   {activeAccounts.map((a) => (
@@ -150,7 +151,7 @@ export function QuickLogSheet({ onClose }: QuickLogSheetProps) {
                     setTimeout(() => setShowCategorySuggestions(false), 100)
                   }
                   placeholder="Type to search..."
-                  className="w-full rounded border border-slate-300 px-3 py-2 text-base md:text-sm"
+                  className="w-full rounded-xl border border-slate-300 px-3 py-2 text-base md:text-sm"
                 />
                 {showCategorySuggestions && categorySuggestions.length > 0 && (
                   <ul className="absolute z-10 mt-1 max-h-40 w-full overflow-y-auto rounded border border-slate-200 bg-white shadow-lg">
@@ -183,7 +184,7 @@ export function QuickLogSheet({ onClose }: QuickLogSheetProps) {
               <MoneyInput
                 value={amount}
                 onChange={setAmount}
-                className="w-full rounded border border-slate-300 px-3 py-2 text-base md:text-sm"
+                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-base md:text-sm"
               />
             </div>
             <div className="min-w-0 space-y-1">
@@ -208,7 +209,7 @@ export function QuickLogSheet({ onClose }: QuickLogSheetProps) {
           </div>
 
           {isDebtRelated && (
-            <div className="space-y-2 rounded border border-slate-200 bg-slate-50 p-3">
+            <div className="space-y-2 rounded-2xl bg-slate-100 p-4">
               <div className="min-w-0 space-y-1">
                 <label className="text-sm font-medium text-slate-700">
                   Owed by
@@ -218,7 +219,7 @@ export function QuickLogSheet({ onClose }: QuickLogSheetProps) {
                   value={counterpartyName}
                   onChange={(e) => setCounterpartyName(e.target.value)}
                   placeholder="Who owes you this?"
-                  className="w-full rounded border border-slate-300 px-3 py-2 text-base md:text-sm"
+                  className="w-full rounded-xl border border-slate-300 px-3 py-2 text-base md:text-sm"
                 />
               </div>
               <label className="flex items-center gap-2 text-sm text-slate-700">
@@ -237,7 +238,7 @@ export function QuickLogSheet({ onClose }: QuickLogSheetProps) {
           <button
             type="submit"
             disabled={isSaving}
-            className="w-full rounded bg-slate-900 px-3 py-2.5 text-sm font-medium text-white disabled:opacity-50"
+            className="w-full rounded-full bg-red-600 px-3 py-3 text-sm font-semibold text-white transition-colors hover:bg-red-700 disabled:opacity-50"
           >
             {isSaving ? "Saving..." : "Save transaction"}
           </button>

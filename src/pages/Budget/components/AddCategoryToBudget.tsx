@@ -27,7 +27,7 @@ export function AddCategoryToBudget({ monthlyBudgetId, excludeCategoryIds }: Add
       <select
         value={categoryId}
         onChange={(e) => setCategoryId(e.target.value)}
-        className="min-w-0 flex-1 rounded border border-slate-300 px-3 py-2 text-sm"
+        className="min-w-0 flex-1 rounded-full border border-slate-300 px-4 py-2 text-sm"
       >
         <option value="">+ Add category to this month...</option>
         {available.map((c) => (
@@ -39,7 +39,7 @@ export function AddCategoryToBudget({ monthlyBudgetId, excludeCategoryIds }: Add
       <button
         onClick={handleAdd}
         disabled={!categoryId || upsertDetail.isPending}
-        className="shrink-0 rounded border border-slate-300 px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 disabled:opacity-50"
+        className="shrink-0 rounded-full border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 disabled:opacity-50"
       >
         Add
       </button>

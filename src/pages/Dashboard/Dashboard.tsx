@@ -83,22 +83,26 @@ export function Dashboard() {
   } = useDashboardViewModel();
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <h1 className="text-xl font-semibold text-slate-900">Dashboard</h1>
+          <h1 className="page-title">Dashboard</h1>
           <button
             onClick={refresh}
             disabled={refreshing}
             aria-label="Refresh data"
-            className="flex items-center gap-1.5 rounded border border-slate-300 px-2.5 py-1.5 text-sm font-medium text-slate-600 hover:bg-slate-100 disabled:opacity-50"
+            className="flex items-center gap-1.5 rounded-full border border-slate-300 px-3 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-100 disabled:opacity-50"
           >
             <RefreshCw size={14} className={refreshing ? "animate-spin" : ""} />
           </button>
           <button
             onClick={() => setShowPaidForSummary((value) => !value)}
             aria-pressed={showPaidForSummary}
-            className="rounded border border-slate-300 px-2.5 py-1.5 text-sm font-medium text-slate-600 hover:bg-slate-100"
+            className={`rounded-full border px-3 py-2 text-sm font-medium transition-colors ${
+              showPaidForSummary
+                ? "border-red-600 bg-red-600 text-white"
+                : "border-slate-300 text-slate-600 hover:bg-slate-100"
+            }`}
           >
             Paid For
           </button>
@@ -107,7 +111,7 @@ export function Dashboard() {
           <select
             value={selectedMonthId ?? ""}
             onChange={(e) => setSelectedMonthId(e.target.value)}
-            className="rounded border border-slate-300 px-3 py-2 text-sm"
+            className="rounded-full border border-slate-300 px-4 py-2 text-sm"
           >
             {budgets.map((b) => (
               <option key={b.id} value={b.id}>
@@ -128,7 +132,7 @@ export function Dashboard() {
       ) : (
         <>
           {showPaidForSummary && (
-            <div className="rounded border border-slate-200 bg-slate-50 p-4">
+            <div className="rounded-2xl bg-slate-100/70 p-4 sm:p-5">
               <div className="mb-3 flex items-center justify-between gap-3">
                 <div>
                   <h2 className="text-sm font-semibold text-slate-900">
@@ -223,13 +227,13 @@ export function Dashboard() {
                     <Legend wrapperStyle={{ fontSize: 12 }} />
                     <Bar
                       dataKey="Budget"
-                      fill={COLOR.blue}
+                      fill={COLOR.gold}
                       radius={[0, 4, 4, 0]}
                       maxBarSize={18}
                     />
                     <Bar
                       dataKey="Actual"
-                      fill={COLOR.orange}
+                      fill={COLOR.red}
                       radius={[0, 4, 4, 0]}
                       maxBarSize={18}
                     />

@@ -17,7 +17,7 @@ type CurrencyTooltipProps = {
 export function CurrencyTooltip({ active, payload, label }: CurrencyTooltipProps) {
   if (!active || !payload || payload.length === 0) return null;
   return (
-    <div className="rounded border border-slate-200 bg-white px-3 py-2 text-xs shadow-sm">
+    <div className="app-surface px-3 py-2 text-xs shadow-lg">
       {label && <p className="mb-1 font-medium text-slate-900">{label}</p>}
       {payload.map((entry) => (
         <p key={entry.dataKey ?? entry.name} className="text-slate-600">

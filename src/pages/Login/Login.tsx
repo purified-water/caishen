@@ -9,11 +9,11 @@ export function Login() {
     <div className="flex min-h-screen items-center justify-center bg-slate-50 px-4">
       <form
         onSubmit={handleSubmit}
-        className="w-full max-w-sm space-y-4 rounded-lg bg-white p-6 shadow"
+        className="app-surface w-full max-w-sm space-y-5 p-7 sm:p-8"
       >
         <div className="flex flex-col items-center gap-2">
           <img src="/ic-app-icon.png" alt="Caishen" className="h-16 w-16" />
-          <h1 className="text-xl font-semibold text-slate-900">
+          <h1 className="auth-title text-center">
             Log in to Caishen
           </h1>
         </div>
@@ -25,7 +25,7 @@ export function Login() {
             required
             value={username}
             onChange={(e) => setUsername(e.target.value)}
-            className="w-full rounded border border-slate-300 px-3 py-2 text-sm"
+            className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
           />
         </div>
 
@@ -36,7 +36,7 @@ export function Login() {
             required
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            className="w-full rounded border border-slate-300 px-3 py-2 text-sm"
+            className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
           />
         </div>
 
@@ -45,14 +45,17 @@ export function Login() {
         <button
           type="submit"
           disabled={submitting}
-          className="w-full rounded bg-slate-900 px-3 py-2 text-sm font-medium text-white disabled:opacity-50"
+          className="w-full rounded-full bg-red-600 px-3 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-red-700 disabled:opacity-50"
         >
           {submitting ? "Logging in..." : "Log in"}
         </button>
 
         <p className="text-center text-sm text-slate-600">
           Don't have an account?{" "}
-          <Link to="/register" className="font-medium text-slate-900 underline">
+          <Link
+            to="/register"
+            className="font-semibold text-red-700 underline decoration-red-200 underline-offset-4"
+          >
             Sign up
           </Link>
         </p>
