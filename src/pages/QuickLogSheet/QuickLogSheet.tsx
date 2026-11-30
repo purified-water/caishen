@@ -1,17 +1,26 @@
-import { X } from 'lucide-react'
-import { MoneyInput } from '../../components/MoneyInput'
-import { SelectField } from '../../components/SelectField'
-import type { TransactionType } from '../../types/database'
-import type { QuickLogSheetProps } from './QuickLogSheet.types'
-import { useQuickLogSheetViewModel } from './QuickLogSheet.viewModel'
+import { useLayoutEffect, useRef, useState } from "react";
+import { X } from "lucide-react";
+import { createPortal } from "react-dom";
+import { MoneyInput } from "../../components/MoneyInput";
+import { SelectField } from "../../components/SelectField";
+import type { TransactionType } from "../../types/database";
+import type { QuickLogSheetProps } from "./QuickLogSheet.types";
+import { useQuickLogSheetViewModel } from "./QuickLogSheet.viewModel";
 
 const typeLabel: Record<TransactionType, string> = {
-  expense: 'Expense',
-  income: 'Income',
-  transfer: 'Transfer',
-}
+  expense: "Expense",
+  income: "Income",
+  transfer: "Transfer",
+};
 
 export function QuickLogSheet({ onClose }: QuickLogSheetProps) {
+  const categoryInputRef = useRef<HTMLInputElement>(null);
+  const [categoryDropdownPosition, setCategoryDropdownPosition] = useState<{
+    top: number;
+    left: number;
+    width: number;
+    maxHeight: number;
+  } | null>(null);
   const {
     type,
     setType,
@@ -41,7 +50,44 @@ export function QuickLogSheet({ onClose }: QuickLogSheetProps) {
     activeAccounts,
     handleSubmit,
     isSaving,
-  } = useQuickLogSheetViewModel(onClose)
+  } = useQuickLogSheetViewModel(onClose);
+
+  useLayoutEffect(() => {
+    if (!showCategorySuggestions || categorySuggestions.length === 0) {
+      setCategoryDropdownPosition(null);
+      return;
+    }
+
+    const updateDropdownPosition = () => {
+      const input = categoryInputRef.current;
+      if (!input) return;
+
+      const inputRect = input.getBoundingClientRect();
+      const spaceBelow = window.innerHeight - inputRect.bottom - 8;
+      const spaceAbove = inputRect.top - 8;
+      const placeAbove = spaceBelow < 160 && spaceAbove > spaceBelow;
+      const maxHeight = Math.max(
+        0,
+        Math.min(192, placeAbove ? spaceAbove : spaceBelow),
+      );
+
+      setCategoryDropdownPosition({
+        top: placeAbove ? inputRect.top - maxHeight - 4 : inputRect.bottom + 4,
+        left: inputRect.left,
+        width: inputRect.width,
+        maxHeight,
+      });
+    };
+
+    updateDropdownPosition();
+    window.addEventListener("resize", updateDropdownPosition);
+    window.addEventListener("scroll", updateDropdownPosition, true);
+
+    return () => {
+      window.removeEventListener("resize", updateDropdownPosition);
+      window.removeEventListener("scroll", updateDropdownPosition, true);
+    };
+  }, [showCategorySuggestions, categorySuggestions.length]);
 
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center bg-slate-900/45 backdrop-blur-[2px] md:items-center md:p-4">
@@ -76,21 +122,23 @@ export function QuickLogSheet({ onClose }: QuickLogSheetProps) {
 
           <form onSubmit={handleSubmit} className="space-y-5">
             <div className="grid grid-cols-3 gap-1 rounded-2xl bg-slate-100 p-1">
-              {(['expense', 'income', 'transfer'] as TransactionType[]).map((transactionType) => (
-                <button
-                  key={transactionType}
-                  type="button"
-                  onClick={() => setType(transactionType)}
-                  aria-pressed={type === transactionType}
-                  className={`rounded-xl px-2 py-2.5 text-sm font-semibold transition-colors ${
-                    type === transactionType
-                      ? 'bg-white text-red-700 shadow-sm'
-                      : 'text-slate-600 hover:text-slate-900'
-                  }`}
-                >
-                  {typeLabel[transactionType]}
-                </button>
-              ))}
+              {(["expense", "income", "transfer"] as TransactionType[]).map(
+                (transactionType) => (
+                  <button
+                    key={transactionType}
+                    type="button"
+                    onClick={() => setType(transactionType)}
+                    aria-pressed={type === transactionType}
+                    className={`rounded-xl px-2 py-2.5 text-sm font-semibold transition-colors ${
+                      type === transactionType
+                        ? "bg-white text-red-700 shadow-sm"
+                        : "text-slate-600 hover:text-slate-900"
+                    }`}
+                  >
+                    {typeLabel[transactionType]}
+                  </button>
+                ),
+              )}
             </div>
 
             <label className="block rounded-2xl bg-[#fbefed] p-4">
@@ -105,7 +153,7 @@ export function QuickLogSheet({ onClose }: QuickLogSheetProps) {
               />
             </label>
 
-            {type === 'transfer' ? (
+            {type === "transfer" ? (
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <label className="space-y-1.5 text-xs font-semibold text-slate-600">
                   From account
@@ -141,9 +189,9 @@ export function QuickLogSheet({ onClose }: QuickLogSheetProps) {
                 <label className="space-y-1.5 text-xs font-semibold text-slate-600">
                   Account
                   <SelectField
-                    value={type === 'expense' ? fromAccountId : toAccountId}
+                    value={type === "expense" ? fromAccountId : toAccountId}
                     onChange={(event) =>
-                      type === 'expense'
+                      type === "expense"
                         ? setFromAccountId(event.target.value)
                         : setToAccountId(event.target.value)
                     }
@@ -156,7 +204,7 @@ export function QuickLogSheet({ onClose }: QuickLogSheetProps) {
                     ))}
                   </SelectField>
                 </label>
-                <div className="relative min-w-0 space-y-1.5">
+                <div className="relative min-w-0">
                   <label
                     htmlFor="quick-log-category"
                     className="block text-xs font-semibold text-slate-600"
@@ -165,6 +213,7 @@ export function QuickLogSheet({ onClose }: QuickLogSheetProps) {
                   </label>
                   <input
                     id="quick-log-category"
+                    ref={categoryInputRef}
                     type="text"
                     value={categoryInput}
                     onChange={(event) =>
@@ -175,11 +224,16 @@ export function QuickLogSheet({ onClose }: QuickLogSheetProps) {
                       setTimeout(() => setShowCategorySuggestions(false), 100)
                     }
                     placeholder="Type to search..."
-                    className="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-base"
+                    className="block w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-800"
                   />
                   {showCategorySuggestions &&
-                    categorySuggestions.length > 0 && (
-                      <ul className="absolute z-10 mt-1 max-h-48 w-full overflow-y-auto rounded-xl border border-slate-200 bg-white p-1 shadow-xl">
+                    categorySuggestions.length > 0 &&
+                    categoryDropdownPosition &&
+                    createPortal(
+                      <ul
+                        className="fixed z-[60] overflow-y-auto rounded-xl border border-slate-200 bg-white p-1 shadow-xl"
+                        style={categoryDropdownPosition}
+                      >
                         {categorySuggestions.map((category) => (
                           <li key={category.id}>
                             <button
@@ -192,7 +246,8 @@ export function QuickLogSheet({ onClose }: QuickLogSheetProps) {
                             </button>
                           </li>
                         ))}
-                      </ul>
+                      </ul>,
+                      document.body,
                     )}
                   {categoryError && (
                     <p className="text-xs text-red-700">{categoryError}</p>
@@ -261,12 +316,12 @@ export function QuickLogSheet({ onClose }: QuickLogSheetProps) {
                 disabled={isSaving}
                 className="w-full rounded-xl bg-red-600 px-4 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-red-700 disabled:opacity-50"
               >
-                {isSaving ? 'Saving...' : 'Save transaction'}
+                {isSaving ? "Saving..." : "Save transaction"}
               </button>
             </div>
           </form>
         </div>
       </section>
     </div>
-  )
+  );
 }
